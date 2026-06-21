@@ -9,9 +9,111 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>Dublin on Rails</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<h1>Dublin on Rails</h1>
+
+		<h2>This is a test:</h2>
+		<p>You are in: <span id="place"></span></p>
 	</body>
 </html>
+
+<script type="module">
+
+	const threeBrothersLat = 53.32884016902512 
+	const threeBrothersLong = -6.303358373234044
+
+	const officeLat = 53.33420214689106
+	const officeLong = -6.387928115679059
+
+	const homeLat = 53.3474913852086
+	const homeLong = -6.381109236002567
+
+	const joseLat = 53.389410625267374
+	const joseLong = -6.080197630254185
+
+	if ("geolocation" in navigator) {
+		navigator.geolocation.getCurrentPosition(
+			(position) => {
+				const latitud = position.coords.latitude;
+				const longitud = position.coords.longitude;
+
+				console.log("lat", latitud)
+				console.log("long", longitud)
+
+				const distanceBrothers = distance(threeBrothersLat,threeBrothersLong,latitud,longitud);
+				const distanceOffice = distance(officeLat,officeLong,latitud,longitud);
+				const distanceHome = distance(homeLat,homeLong,latitud,longitud);
+				const distanceJose = distance(joseLat,joseLong,latitud,longitud);
+
+				console.log("distancia entre Brothers:", distanceBrothers);
+				console.log("distancia entre office:", distanceOffice);
+				console.log("distancia entre home:", distanceHome);
+				console.log("distancia entre Jose:", distanceJose);
+
+				if (distanceBrothers < 1) {
+					console.log("estas en 3brothers")
+				}else {
+					console.log("estas lejos")
+					document.getElementById("place").innerHTML = `<strong>3brother</strong>`;
+				}
+
+				if (distanceOffice < 1) {
+					console.log("estas en las oficinas")
+					document.getElementById("place").innerHTML = `<strong>your cleaning job</strong>`;
+				}else {
+					console.log("estas lejos")
+				}
+
+				if (distanceHome < 1) {
+					console.log("estas en tu casa")
+					document.getElementById("place").innerHTML = `<strong>your home</strong>`;
+				}else {
+					console.log("estas lejos")
+				}
+
+				if (distanceJose < 1) {
+					console.log("estas en casa de Jose")
+					document.getElementById("place").innerHTML = `<strong>Jose's home</strong>`;
+				}else {
+					console.log("estas lejos")
+				}
+
+
+			}, 
+			(error) => {
+				console.error("Error", error.message)
+			},
+			{
+				enableHighAccuracy : true,
+				maximumAge : 0
+			}
+		);
+		
+	} else {
+		console.log("No esta disponible")
+	}
+
+	function toRad(d) {
+	return d * Math.PI / 180;
+	}
+
+	function distance(lat1, lon1, lat2, lon2) {
+	const R = 6371;
+
+	const dLat = toRad(lat2 - lat1);
+	const dLon = toRad(lon2 - lon1);
+
+	const a =
+		Math.sin(dLat/2)**2 +
+		Math.cos(toRad(lat1)) *
+		Math.cos(toRad(lat2)) *
+		Math.sin(dLon/2)**2;
+
+	return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+	}
+	
+	
+		
+</script>
