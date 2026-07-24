@@ -1,0 +1,41 @@
+import { useStore } from "@nanostores/react";
+import { $varAccessAllowed } from '../store';
+import { useEffect, useState } from "react";
+
+function AllowAcess() {
+    const status = useStore($varAccessAllowed);
+    const [loadingGps, setLoadingGps] = useState(false); 
+
+    console.log(status)
+
+    useEffect(() => {
+        if (status) {
+            window.location.replace("/welcome-page");
+        }
+    }, [status]);
+
+    const requestGPS = () => {
+        if ("geolocation" in navigator) { 
+			navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    $varAccessAllowed.set(true);
+                },
+                (error) => {
+                    window.location.replace("/error-page");
+                }
+            );
+        }
+    };
+
+    if (!status) {
+        return (
+            <button onClick={requestGPS} disabled={loadingGps}>
+                {loadingGps ? "Connecting..." : "Allow gps access"}
+            </button>
+        );
+    }
+    
+    return (<div>Loading...access control</div>);
+}
+
+export default AllowAcess;

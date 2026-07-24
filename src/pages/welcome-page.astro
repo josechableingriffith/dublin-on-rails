@@ -1,0 +1,27 @@
+---
+import MainLayout from "../layouts/main-layout.astro";
+import WelcomePhrase from "../components/welcomePhrase"
+import WelcomeButton from "../components/button-welcome";
+
+---
+
+<MainLayout title="W">
+    <div id="heading">
+        <h1>Dublin on Rails</h1>
+        <WelcomePhrase client:only="react" />
+    </div>
+    <div id="info">
+        <div>
+            <p>Discover iconic places</p>
+        </div>
+        <div>
+            <p>Listen to their stories</p>
+        </div>
+        <div>
+            <p>Enjoy the journey</p>
+        </div>
+    </div>
+    <div id="button">
+        <WelcomeButton client:only="react" />
+    </div>
+</MainLayout>

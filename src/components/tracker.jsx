@@ -1,33 +1,25 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getClosestStation } from "../utils/geo";
+import { $varActualStation } from '../store';
+import { $varAccessAllowed } from '../store';
 
-function TrackingGPS() {
-	const [userLatitude, setlatitude] = useState(0);
-	const [userLongitude, setlongitude] = useState(1);
-	const [actualStation, setactualStation] = useState("Buscando..")
-	
+
+function TrackingGPS() {	
 	useEffect(() => {
 		if ("geolocation" in navigator) { 
 			navigator.geolocation.watchPosition(
 				(position) => {
-					setlatitude(position.coords.latitude);
-					setlongitude(position.coords.longitude);
-
+					$varAccessAllowed.set(true)
 					const closestStation = getClosestStation(position.coords.latitude, position.coords.longitude);
-					setactualStation(closestStation);
+					$varActualStation.set(closestStation);
 				}
 			);
 		}
+		else {
+			$varActualStation.set(null);
+		}
 	}, []);
-	
-	return (
-		<div>
-			<p>tu latitud es: {userLatitude}</p>
-			<p>tu longitud es: {userLongitude}</p>
-			<p>Tu estas en la estación: {actualStation}</p>
-		</div>
-		
-	);
+	return null;
 }
 
 export default TrackingGPS;

@@ -1,0 +1,19 @@
+---
+import MainLayout from "../layouts/main-layout.astro";
+import TrackingGPS from "../components/tracker";
+
+import { STATIONS_DART } from "../data/stationsDB";
+const stations = STATIONS_DART.map( station => station.stationName + " " + station.stationID);
+
+---
+
+<MainLayout title="Hola">
+	<h1>This is a test</h1>
+
+<TrackingGPS client:only="react" />
+	<h2>Las estaciones son:</h2>
+	<ul>
+		
+		{stations.map(individual => <li>{individual}</li>)}
+	</ul>
+</MainLayout>

@@ -1,0 +1,19 @@
+---
+import DeviceChecker from "../components/device-control";
+
+const { title } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon-dor.png" />
+    <link rel="stylesheet" href="/src/styles/global.css">
+    <title>{title} - Dublin on Rails</title>
+</head>
+<body>
+    <DeviceChecker client:only="react" />
+    <slot></slot>
+</body>
+</html>
