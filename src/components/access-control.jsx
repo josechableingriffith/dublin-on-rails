@@ -15,6 +15,7 @@ function AllowAcess() {
     }, [status]);
 
     const requestGPS = () => {
+        setLoadingGps(true);
         if ("geolocation" in navigator) { 
 			navigator.geolocation.getCurrentPosition(
                 (position) => {
