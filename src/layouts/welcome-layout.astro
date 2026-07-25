@@ -1,0 +1,26 @@
+---
+import DeviceChecker from "../components/device-control";
+import TrackingGPS from "../components/tracker";
+
+
+const { title } = Astro.props;
+
+import '../styles/global.css'
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon-dor.png" />
+    <title>{title} - Dublin on Rails</title>
+</head>
+<body>
+        <TrackingGPS client:only="react" />
+
+    <DeviceChecker client:only="react" />
+    <div id="slot">
+        <slot></slot>
+    </div>
+</body>
+</html>

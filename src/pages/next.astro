@@ -5,6 +5,10 @@ import TrackingGPS from "../components/tracker";
 import { STATIONS_DART } from "../data/stationsDB";
 const stations = STATIONS_DART.map( station => station.stationName + " " + station.stationID);
 
+import  Carrusel  from "../components/carrusel"
+
+
+
 ---
 
 <MainLayout title="Hola">
@@ -16,4 +20,7 @@ const stations = STATIONS_DART.map( station => station.stationName + " " + stati
 		
 		{stations.map(individual => <li>{individual}</li>)}
 	</ul>
+
+<Carrusel client:only="react" />
+	
 </MainLayout>

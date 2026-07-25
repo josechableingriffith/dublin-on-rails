@@ -1,11 +1,53 @@
 ---
-import MainLayout from "../layouts/main-layout.astro";
+import WelcomeLayout from "../layouts/welcome-layout.astro";
 import WelcomePhrase from "../components/welcomePhrase"
 import WelcomeButton from "../components/button-welcome";
 
 ---
 
-<MainLayout title="W">
+<WelcomeLayout title="Welcome">
+    <div id="welcomePage">
+        <div id="top-part">
+            <div id="menu">
+                <div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+                </div>
+            </div>
+            <div id="logo">
+                <img src="/DublinOnRail-Alpha-Logotype.png" alt="Dublin on Rails Logo">
+                <WelcomePhrase client:only="react" />
+            </div>
+        </div>
+        <div id="bottom-part">
+            <div id="slider">
+                slider
+            </div>
+            <div id="features">
+                <div class="individual-feature">
+					<div class="icon">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none"><path d="M12 2a8 8 0 0 1 8 8c0 6.5-8 12-8 12s-8-5.5-8-12a8 8 0 0 1 8-8m0 5a3 3 0 1 0 0 6a3 3 0 0 0 0-6" clip-rule="evenodd"/><path stroke="currentColor" stroke-width="2" d="M20 10c0 6.5-8 12-8 12s-8-5.5-8-12a8 8 0 1 1 16 0Z"/><path stroke="currentColor" stroke-width="2" d="M15 10a3 3 0 1 1-6 0a3 3 0 0 1 6 0Z"/></g></svg>
+					</div>
+					<p class="feature">Discover iconic places</p>
+				</div>
+				<div class="individual-feature">
+					<div class="icon">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M17 21a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h2v-1a7 7 0 1 0-14 0v1h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H3v-9a9 9 0 0 1 18 0v9zm2-6h-2v4h2zM7 15H5v4h2z" clip-rule="evenodd"/></svg>
+					</div>
+					<p class="feature">Listen to stories</p>
+				</div>
+				<div class="individual-feature">
+					<div class="icon">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20.52 20.414c.308-.375.48-.884.48-1.414V7c0-.53-.172-1.04-.48-1.414C20.215 5.21 19.799 5 19.365 5h-8.981C8.659 5 8.325 3.269 6.827 3.026C6.563 2.983 6.289 3 6.022 3c-.953 0-1.429 0-1.804.159a2 2 0 0 0-1.059 1.06C3 4.592 3 5.068 3 6.021V19c0 .53.172 1.04.48 1.414c.306.375.722.586 1.156.586h14.728c.434 0 .85-.21 1.157-.586M16 3h3"/><path d="M13.5 17a4 4 0 1 0 0-8a4 4 0 0 0 0 8"/></g></svg>
+					</div>
+					<p class="feature">Enjoy de journey</p>
+				</div>
+            </div>
+            <div id="button">
+                <WelcomeButton client:only="react" />
+            </div>
+        </div>
+    </div>
+    <!-- 
     <div id="heading">
         <h1>Dublin on Rails</h1>
         <WelcomePhrase client:only="react" />
@@ -23,5 +65,5 @@ import WelcomeButton from "../components/button-welcome";
     </div>
     <div id="button">
         <WelcomeButton client:only="react" />
-    </div>
-</MainLayout>
+    </div>-->
+</WelcomeLayout>

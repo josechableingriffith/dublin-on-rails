@@ -1,9 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 
-body {
-    background-color: #F6F2E9;
-    margin: 0;
+:root {
+    --background-color: 246, 242, 233;
+}
+
+#slot {
     height: 100svh;
+}
+
+body {
+    background-color: var(--background-color);
+    margin: 0;
+    height: 100%;
     font-family: "Manrope";
 }
 
@@ -101,3 +109,98 @@ img {
         }
     }
 }
+
+/* ----- WELCOME PAGE ----- */
+
+#welcomePage {
+    height: 100svh;
+    background-image: url(/assets/index-photo.jpg);
+    background-size: cover;
+    background-position: 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+
+    #top-part {
+        height: 40svh;
+        background: linear-gradient(180deg,rgba(246, 242, 233, 1) 70%, rgba(255, 255, 255, 0.1) 100%);
+        
+        #menu {
+            height: 6.5svh;
+            display: flex;
+            justify-content: end;
+            align-items: center;
+            padding: 0 2rem 0 2rem;
+        }
+
+        #logo {
+            height: 33.5svh;
+            padding: 0 2rem 0 2rem;
+
+            img {
+                height: 50%;
+            }
+        }
+    }
+
+    #bottom-part {
+        width: auto;
+        height: 60svh;
+        padding: 0 2rem 0 2rem;
+
+        #slider {
+            height: 20svh;
+        }
+
+        #features {
+            height: 20svh;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+
+            .individual-feature {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 33%;
+            }
+
+            .icon {
+                width: 2rem;
+                height: 2rem;
+                padding: 1rem;
+                border-radius: 50px;
+                background-color: white;
+                box-shadow: 0 3px 4px 1px rgba(0, 0, 0, .4);
+                display: flex;
+                justify-content: center;
+            }
+
+            .feature {
+                color: white;
+                text-align: center;
+                font-size: medium;
+            }
+        }
+
+        #button {
+            height: 20svh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            button {
+                width: 100%;
+                font-size: x-large;
+                padding: 1.3rem 2rem;
+                border-radius: 3rem;
+                border: none;
+                background-color: #224A19;
+                color: white;
+                font-size: larger;
+                box-shadow: 0 3px 4px 1px rgba(0, 0, 0, 0.15);
+            }
+        }
+    }
+}
+

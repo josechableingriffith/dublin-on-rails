@@ -6,7 +6,7 @@ function DeviceChecker() {
     useEffect(() => {
         
         const checkDevice = () => {
-            const navigator = navigator.userAgent;
+            const device = navigator.userAgent;
             setIsMobile(navigator.userAgent.match(/Android/i) || navigator.userAgent.match(/webOS/i) || navigator.userAgent.match(/iPhone/i)); 
         };
 
@@ -15,12 +15,16 @@ function DeviceChecker() {
     },[]);
 
     if (!isMobile) {
+        const element = document.getElementById("slot");
+        element.remove(); 
         return (
-            <h2>This DART audio guide is designed exclusively for mobile phones.</h2>
+            <div>
+                <h1>No access</h1>
+            </div>
         );
     }
 
-    return ([]);
+    return null;
 
 }
 

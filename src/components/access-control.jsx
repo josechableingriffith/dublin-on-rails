@@ -35,7 +35,11 @@ function AllowAcess() {
         );
     }
     
-    return (<div>Loading...access control</div>);
+    return (
+        <button>
+                Connecting...
+        </button>
+    );
 }
 
 export default AllowAcess;
