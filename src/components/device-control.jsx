@@ -6,8 +6,8 @@ function DeviceChecker() {
     useEffect(() => {
         
         const checkDevice = () => {
-            const width = window.innerWidth;
-            setIsMobile(width <= 500); 
+            const navigator = navigator.userAgent;
+            setIsMobile(navigator.userAgent.match(/Android/i) || navigator.userAgent.match(/webOS/i) || navigator.userAgent.match(/iPhone/i)); 
         };
 
         checkDevice();
