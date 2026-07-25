@@ -98,7 +98,6 @@ img {
         justify-content: center;
         button {
             width: 100%;
-            font-size: x-large;
             padding: 1.3rem 2rem;
             border-radius: 3rem;
             border: none;
@@ -122,8 +121,8 @@ img {
     justify-content: space-between; 
 
     #top-part {
-        height: 40svh;
-        background: linear-gradient(180deg,rgba(246, 242, 233, 1) 70%, rgba(255, 255, 255, 0.1) 100%);
+        height: 30svh;
+        background: linear-gradient(180deg,rgba(246, 242, 233, 1) 80%, rgba(255, 255, 255, 0) 100%);
         
         #menu {
             height: 6.5svh;
@@ -134,26 +133,35 @@ img {
         }
 
         #logo {
-            height: 33.5svh;
+            height: 23.5svh;
             padding: 0 2rem 0 2rem;
-
             img {
-                height: 50%;
+                height: 45%;
             }
         }
     }
 
     #bottom-part {
         width: auto;
-        height: 60svh;
+        height: 50svh;
         padding: 0 2rem 0 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
 
         #slider {
-            height: 20svh;
+            height: 15svh;
+            
+            #blosom {
+                background-color: white;
+                height: 100%;
+                width: 100%;
+                border-radius: 10px;
+            }
         }
 
         #features {
-            height: 20svh;
+            height: auto;
             display: flex;
             gap: 1rem;
             justify-content: center;
@@ -181,17 +189,17 @@ img {
                 color: white;
                 text-align: center;
                 font-size: medium;
+                margin-bottom: 0;
             }
         }
 
         #button {
-            height: 20svh;
+            height: auto;
             width: 100%;
             display: flex;
             align-items: center;
             button {
                 width: 100%;
-                font-size: x-large;
                 padding: 1.3rem 2rem;
                 border-radius: 3rem;
                 border: none;
