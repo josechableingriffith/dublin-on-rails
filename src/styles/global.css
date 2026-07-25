@@ -22,89 +22,95 @@ img {
 /* ----- INDEX PAGE ----- */
 
 #indexPage  {
-    height: 100%;
+    height: 100svh;
+    background-image: url(/assets/index-photo.jpg);
+    background-repeat: no-repeat;
+    background-size: auto 200svw;
+    background-position-y: -200%;
+    background-position-x: 10%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 23%;
-    background: url(/assets/index-photo.jpg) lightgray 50% / cover no-repeat;
-    background-position: 9% -20%;
-    background-size: 1035px 690px;    
-
-    #top-part, #bottom-part{
-        display: flex;
-        flex-direction: column;
-        gap: 3rem;
-        align-items: center;
-        padding: 0 2rem;
-    }
+    justify-content: space-between; 
 
     #top-part {
-        height: 27%;
-        justify-content: center;
-        background-color:rgba(246, 242, 233, 0.60);
-        background-blend-mode: screen;
-        backdrop-filter: blur(5px);
-        
-    }
-
-    #bottom-part {
-        height: 50%;
-        justify-content: center;
-        background-color:rgba(246, 242, 233);
-    }
-
-    #top-part > img {
-        width: 65vw;
-    }
-
-    #description {
-        text-align: center;
-    }
-
-    #features {
+        height: 30svh;
         display: flex;
         justify-content: center;
-        gap: 1rem;
+        background: linear-gradient(180deg,rgba(246, 242, 233, 1) 70%, rgba(255, 255, 255, 0) 100%);  
+        
+        img {
+            height: 50%;
+            width: auto;
+        }
     }
 
-    .individual-feature {
+    #bottom-part{
+        width: auto;
+        height: 50svh;
+        padding: 0 2rem 0 2rem;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        width: 33%;
-    }
-    .icon {
-        width: 2rem;
-        height: 2rem;
-        padding: 1rem;
-        border-radius: 50px;
-        background-color: white;
-        box-shadow: 0 3px 4px 1px rgba(0, 0, 0, 0.15);
-        display: flex;
-        justify-content: center;
-    }
-    .icon > svg {
-        width: 2rem;
-    }
-    .feature {
-        text-align: center;
-        font-size: medium;
-    }
+        justify-content: space-evenly;
+        background: linear-gradient(0deg,rgba(246, 242, 233, 1) 90%, rgba(255, 255, 255, 0) 100%);        
+    
 
-    #button {
-        display: flex;
-        width: 100%;
-        justify-content: center;
-        button {
-            width: 100%;
-            padding: 1.3rem 2rem;
-            border-radius: 3rem;
-            border: none;
-            background-color: #224A19;
-            color: white;
-            font-size: larger;
+        #description {
+            height: 15svh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            h3 {
+                text-align: center;
+                margin: 0;
+            }
+        }
+
+        #features {
+            height: auto;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .individual-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 33%;
+        }
+        .icon {
+            width: 2rem;
+            height: 2rem;
+            padding: 1rem;
+            border-radius: 50px;
+            background-color: white;
             box-shadow: 0 3px 4px 1px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: center;
+        }
+
+        .feature {
+            text-align: center;
+            font-size: medium;
+            margin-bottom: 0;
+        }
+
+        #button {
+            height: auto;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            button {
+                width: 100%;
+                padding: 1.3rem 2rem;
+                border-radius: 3rem;
+                border: none;
+                background-color: #224A19;
+                color: white;
+                font-size: larger;
+                box-shadow: 0 3px 4px 1px rgba(0, 0, 0, 0.15);
+            }
         }
     }
 }
