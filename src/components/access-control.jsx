@@ -23,6 +23,12 @@ function AllowAcess() {
                 },
                 (error) => {
                     window.location.replace("/error-page");
+                    $varAccessAllowed.set(false);
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0
                 }
             );
         }
