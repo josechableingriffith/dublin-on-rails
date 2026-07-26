@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+@import url("https://use.typekit.net/gnr2wmw.css");
+
 
 :root {
     --background-color: 246, 242, 233;
@@ -26,7 +28,7 @@ img {
     background-image: url(/assets/index-photo.jpg);
     background-repeat: no-repeat;
     background-size: auto 200svw;
-    background-position-y: -200%;
+    background-position-y: 500%;
     background-position-x: 10%;
     display: flex;
     flex-direction: column;
@@ -36,9 +38,12 @@ img {
         height: 30svh;
         display: flex;
         justify-content: center;
+        align-items: center;
+        
         background: linear-gradient(180deg,rgba(246, 242, 233, 1) 70%, rgba(255, 255, 255, 0) 100%);  
         
         img {
+            margin-top: -10%;
             height: 50%;
             width: auto;
         }
@@ -47,13 +52,13 @@ img {
     #bottom-part{
         width: auto;
         height: 50svh;
-        padding: 0 2rem 0 2rem;
+        padding: 0 2rem 2rem 2rem;
         display: flex;
         flex-direction: column;
-        justify-content: space-evenly;
+        justify-content: end;
+        gap: 2rem;
         background: linear-gradient(0deg,rgba(246, 242, 233, 1) 90%, rgba(255, 255, 255, 0) 100%);        
     
-
         #description {
             height: 15svh;
             display: flex;
@@ -62,6 +67,9 @@ img {
             h3 {
                 text-align: center;
                 margin: 0;
+                font-family: "the-seasons";
+                font-size: x-large;
+                font-weight: 400;
             }
         }
 
@@ -70,7 +78,6 @@ img {
             display: flex;
             gap: 1rem;
             justify-content: center;
-            align-items: center;
         }
 
         .individual-feature {
@@ -85,9 +92,10 @@ img {
             padding: 1rem;
             border-radius: 50px;
             background-color: white;
-            box-shadow: 0 3px 4px 1px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 2px 5px 0.5px rgba(0, 0, 0, .4);
             display: flex;
             justify-content: center;
+            color: #224A19;
         }
 
         .feature {
@@ -109,7 +117,7 @@ img {
                 background-color: #224A19;
                 color: white;
                 font-size: larger;
-                box-shadow: 0 3px 4px 1px rgba(0, 0, 0, 0.15);
+                box-shadow: 0 2px 5px 0.5px rgba(0, 0, 0, .4);
             }
         }
     }
@@ -120,29 +128,54 @@ img {
 #welcomePage {
     height: 100svh;
     background-image: url(/assets/index-photo.jpg);
-    background-size: cover;
-    background-position: 10%;
+    background-size: auto 70svh;
+    background-position-x: 0px;
     display: flex;
     flex-direction: column;
     justify-content: space-between; 
 
     #top-part {
         height: 30svh;
-        background: linear-gradient(180deg,rgba(246, 242, 233, 1) 80%, rgba(255, 255, 255, 0) 100%);
-        
-        #menu {
-            height: 6.5svh;
-            display: flex;
-            justify-content: end;
-            align-items: center;
-            padding: 0 2rem 0 2rem;
-        }
+        padding: 2rem 2rem 0 2rem;
 
-        #logo {
-            height: 23.5svh;
-            padding: 0 2rem 0 2rem;
-            img {
-                height: 45%;
+        #menu {
+            height: 20svh;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+
+            #logo {
+                height: 100%;
+                width: 70%;
+
+                img {
+                    height: 80%;
+                    width: fit-content;
+                }
+            }
+
+
+            #burger-menu {
+                height: 5svh;
+
+                svg {
+                    height: 100%;
+                }
+            }
+        }
+        
+        #phrase {
+            height: 10svh; 
+            width: 50%;
+
+            h2 {
+                font-family: "the-seasons";
+                font-weight: 400;
+                font-size: xx-large;
+
+                span {
+                    font-weight: 700;
+                }
             }
         }
     }
@@ -150,19 +183,23 @@ img {
     #bottom-part {
         width: auto;
         height: 50svh;
-        padding: 0 2rem 0 2rem;
+        padding: 0 2rem 2rem 2rem;
         display: flex;
         flex-direction: column;
-        justify-content: space-evenly;
+        justify-content: end;
+        gap: 2rem;
+        background: linear-gradient(0deg,rgba(246, 242, 233, 1) 70%, rgba(246, 242, 233, 0) 80%);    
 
         #slider {
-            height: 15svh;
+            height: 17svh;
+            border-radius: 1rem;
+            box-shadow: 0 2px 5px 0.5px rgba(0, 0, 0, .4);
             
             #blosom {
                 background-color: white;
                 height: 100%;
                 width: 100%;
-                border-radius: 10px;
+                border-radius: 1rem;
             }
         }
 
@@ -171,7 +208,6 @@ img {
             display: flex;
             gap: 1rem;
             justify-content: center;
-            align-items: center;
 
             .individual-feature {
                 display: flex;
@@ -186,13 +222,12 @@ img {
                 padding: 1rem;
                 border-radius: 50px;
                 background-color: white;
-                box-shadow: 0 3px 4px 1px rgba(0, 0, 0, .4);
+                box-shadow: 0 2px 5px 0.5px rgba(0, 0, 0, .4);
                 display: flex;
                 justify-content: center;
             }
 
             .feature {
-                color: white;
                 text-align: center;
                 font-size: medium;
                 margin-bottom: 0;
