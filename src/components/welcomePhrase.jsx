@@ -16,7 +16,9 @@ function WelcomePhrase() {
 
     if (!station) {
         console.log("Esperando ubicación...");
-        return null;
+        return (
+        <h2>Esperando ubicación...</h2>
+    ); 
     }
 
     console.log("Estación encontrada:", station);
