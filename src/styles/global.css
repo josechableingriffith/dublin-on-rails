@@ -136,7 +136,7 @@ img {
 
     #top-part {
         height: 30svh;
-        padding: 2rem 2rem 0 2rem;
+        padding: 0 2rem;
 
         #menu {
             height: 20svh;
@@ -145,6 +145,7 @@ img {
             justify-content: space-between;
 
             #logo {
+                padding-top: 1rem;
                 height: 100%;
                 width: 70%;
 
@@ -156,10 +157,12 @@ img {
 
 
             #burger-menu {
-                height: 5svh;
+                height: 7svh;
+                display: flex;
+                align-items: center;
 
                 svg {
-                    height: 100%;
+                    height: 4svh;
                 }
             }
         }
@@ -249,6 +252,123 @@ img {
                 font-size: larger;
                 box-shadow: 0 3px 4px 1px rgba(0, 0, 0, 0.15);
             }
+        }
+    }
+}
+
+/* ----- MAIN PAGE ----- */
+
+body {
+    background-color: black;
+}
+
+#header {
+    height: 7svh;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    background-color: rgb(var(--background-color));
+    box-shadow: 0px 3px 5px 1px rgba(0, 0, 0, 0.2);
+
+    #logo {
+        height: 80%;
+        width: auto;
+
+        img {
+            height: 100%;
+        }
+    }
+
+    #burger-menu {
+        height: 4svh;
+        width: auto;
+
+        svg {
+            height: 100%;
+        }
+    }
+}
+
+#mainPage {
+    height: 86svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+
+    #top-part {
+        padding: 2rem 2rem 0 2rem;
+        
+        #station-info {
+            text-align: center;
+            color: white;
+            font-family: "the-seasons";
+        }
+    } 
+
+    #bottom-part {
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        gap: 2rem;
+
+        #station-audio {
+            height: 5svh;
+            padding: 2rem;
+            margin: 0 1rem;
+            border-radius: 1.5rem;
+            background-color: white;
+            box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.2);
+        }
+
+        #station-menu {
+            height: 30svh;
+            padding: 2rem;
+            border-radius: 1.5rem 1.5rem 0 0;
+            background-color: white;
+            box-shadow: 0px -3px 5px 1px rgba(0, 0, 0, 0.2);
+        }
+
+        #station-background {
+            position: absolute;
+            top: 7svh;
+            height: 86svh;
+            width: 100%;
+            z-index: -1;
+            overflow: hidden;
+
+            img {
+                filter: opacity(85%);
+                max-width: none !important;
+                height: 100svh;
+                width: auto;
+            }
+        }
+    }
+}
+
+#footer {
+    height: 7svh;
+    width: 100%;
+    display: flex;
+    background-color: rgb(var(--background-color));
+    
+    #route {
+        width: 70%;
+    }
+
+    #button {
+        width: 30%;
+
+        button {
+            width: 100%;
+            height: 100%;
+            border: none;
+            font-size: larger;
+            background-color: rgb(var(--background-color));
+            box-shadow: -3px 0px 5px 1px rgba(0, 0, 0, 0.2);
         }
     }
 }

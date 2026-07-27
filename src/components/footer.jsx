@@ -3,15 +3,18 @@ import { $varActualStation } from '../store';
 
 function Footer() {
     const station = useStore($varActualStation);
-    console.log("d")
-    
+
+    const redirection  = () => {
+        window.location.href="/route";
+    }
+
     return (
-        <footer>
-            <div>
+        <footer id="footer">
+            <div id="route">
                 <p>{station}</p>
             </div>
-            <div>
-                <a href="/route">Full route</a>
+            <div id="button">
+                <button onClick={redirection}>Full route</button>
             </div>
         </footer>
     )

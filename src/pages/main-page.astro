@@ -1,0 +1,28 @@
+---
+import MainLayout from "../layouts/main-layout.astro";
+
+import MainPhrase from "../components/mainPhrase"
+
+
+---
+
+<MainLayout title="Maincontent">
+    <div id="mainPage">
+        <div id="top-part">
+            <div id="station-info">
+                <MainPhrase client:only="react" />
+            </div>
+        </div>
+        <div id="bottom-part">
+            <div id="station-audio">
+                s
+            </div>
+            <div id="station-menu">
+                s
+            </div>
+            <div id="station-background">
+                <img src="/assets/malahide.jpg" alt="">
+            </div>
+        </div>
+    </div>
+</MainLayout>

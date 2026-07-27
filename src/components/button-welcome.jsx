@@ -11,7 +11,7 @@ function WelcomeButton() {
     }
     else {
         const redirection  = () => {
-            window.location.href="/main-content";
+            window.location.href="/main-page";
         }
         return (
             <button onClick={redirection}>Start journey</button>
