@@ -11,7 +11,7 @@
 }
 
 body {
-    background-color: var(--background-color);
+    background-color: rgb(var(--background-color));
     margin: 0;
     height: 100%;
     font-family: "Manrope";
@@ -27,49 +27,50 @@ img {
     height: 100svh;
     background-image: url(/assets/index-photo.jpg);
     background-repeat: no-repeat;
-    background-size: auto 200svw;
-    background-position-y: 500%;
-    background-position-x: 10%;
+    background-size: auto 80svh;
+    background-position-y: -10svh;
+    background-position-x: 0svw;
     display: flex;
     flex-direction: column;
     justify-content: space-between; 
 
     #top-part {
-        height: 30svh;
+        height: auto;
         display: flex;
         justify-content: center;
         align-items: center;
-        
-        background: linear-gradient(180deg,rgba(246, 242, 233, 1) 70%, rgba(255, 255, 255, 0) 100%);  
+        background: linear-gradient(180deg,rgba(246, 242, 233, 1) 90%, rgba(255, 255, 255, 0) 100%);  
         
         img {
-            margin-top: -10%;
-            height: 50%;
+            height: 15svh;
+            padding: 2rem 0 3rem 0;
             width: auto;
         }
     }
 
     #bottom-part{
         width: auto;
-        height: 50svh;
-        padding: 0 2rem 2rem 2rem;
+        height: auto;
+        padding: 2rem 2rem 2rem 2rem;
         display: flex;
         flex-direction: column;
         justify-content: end;
         gap: 2rem;
-        background: linear-gradient(0deg,rgba(246, 242, 233, 1) 90%, rgba(255, 255, 255, 0) 100%);        
+        background: linear-gradient(0deg,rgba(246, 242, 233, 1) 90%, rgba(255, 255, 255, 0) 100%);  
     
         #description {
-            height: 15svh;
+            height: auto;
             display: flex;
+            padding: 3rem 0 1rem 0;
             justify-content: center;
             align-items: center;
-            h3 {
+            h2 {
                 text-align: center;
                 margin: 0;
                 font-family: "the-seasons";
-                font-size: x-large;
-                font-weight: 400;
+                font-size: 1.6rem;
+                filter: drop-shadow(0px 0px 10px rgba(34, 74, 25, 0.14));
+                font-weight: 00;
             }
         }
 
@@ -87,8 +88,8 @@ img {
             width: 33%;
         }
         .icon {
-            width: 2rem;
-            height: 2rem;
+            width: 5svw;
+            height: 5svw;
             padding: 1rem;
             border-radius: 50px;
             background-color: white;
@@ -100,7 +101,7 @@ img {
 
         .feature {
             text-align: center;
-            font-size: medium;
+            font-size: 1.2rem;
             margin-bottom: 0;
         }
 
@@ -109,6 +110,7 @@ img {
             width: 100%;
             display: flex;
             align-items: center;
+
             button {
                 width: 100%;
                 padding: 1.3rem 2rem;
@@ -119,6 +121,9 @@ img {
                 font-size: larger;
                 box-shadow: 0 2px 5px 0.5px rgba(0, 0, 0, .4);
             }
+            button:disabled {
+                background-color: #484a47;
+            }
         }
     }
 }
@@ -127,37 +132,36 @@ img {
 
 #welcomePage {
     height: 100svh;
-    background-image: url(/assets/index-photo.jpg);
-    background-size: auto 70svh;
-    background-position-x: 0px;
     display: flex;
     flex-direction: column;
     justify-content: space-between; 
+    background-image: url(/assets/index-photo.jpg);
+    background-size: auto 70svh;
+    background-position-x: 0px;
+    background-position-y: 0px;
 
     #top-part {
-        height: 30svh;
+        height: 10svh;
         padding: 0 2rem;
-
-        #menu {
-            height: 20svh;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: rgb(var(--background-color));
+        box-shadow: 0px 3px 5px 1px rgba(0, 0, 0, 0.2);
 
             #logo {
-                padding-top: 1rem;
-                height: 100%;
-                width: 70%;
+                height: 8svh;
+                width: auto;
+                display: flex;
+                align-items: center;
 
                 img {
-                    height: 80%;
-                    width: fit-content;
+                    height: 100%;
                 }
             }
 
-
             #burger-menu {
-                height: 7svh;
+                height: 8svh;
                 display: flex;
                 align-items: center;
 
@@ -166,45 +170,56 @@ img {
                 }
             }
         }
+    }
+
+    #middle-part {
+        height: auto;
+        width: 100svw;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         
         #phrase {
-            height: 10svh; 
-            width: 50%;
+            height: auto; 
+            padding: 0 2rem;
 
             h2 {
                 font-family: "the-seasons";
                 font-weight: 400;
                 font-size: xx-large;
-
+                text-align: center;
                 span {
                     font-weight: 700;
                 }
             }
         }
+
+        #slider {
+            height: auto;
+            padding: 2rem;
+            padding-bottom: 0;
+            box-shadow: 0 2px 5px 0.5px rgba(0, 0, 0, .4);
+            background: linear-gradient(0deg,rgba(246, 242, 233, 1) 8svh, rgba(246, 242, 233, 0) 8svh);        
+            
+            #blosom {
+                height: 16svh;
+                background-color: white;
+                border-radius: 1rem;
+                box-shadow: 0px 3px 5px 1px rgba(0, 0, 0, 0.2);
+                position: relative;
+            }
+        }
     }
 
     #bottom-part {
-        width: auto;
-        height: 50svh;
-        padding: 0 2rem 2rem 2rem;
+        height: auto;
+        padding: 2rem;
         display: flex;
         flex-direction: column;
         justify-content: end;
         gap: 2rem;
-        background: linear-gradient(0deg,rgba(246, 242, 233, 1) 70%, rgba(246, 242, 233, 0) 80%);    
-
-        #slider {
-            height: 17svh;
-            border-radius: 1rem;
-            box-shadow: 0 2px 5px 0.5px rgba(0, 0, 0, .4);
-            
-            #blosom {
-                background-color: white;
-                height: 100%;
-                width: 100%;
-                border-radius: 1rem;
-            }
-        }
+        background-color: rgb(var(--background-color));
 
         #features {
             height: auto;
@@ -242,6 +257,7 @@ img {
             width: 100%;
             display: flex;
             align-items: center;
+
             button {
                 width: 100%;
                 padding: 1.3rem 2rem;
@@ -254,7 +270,7 @@ img {
             }
         }
     }
-}
+
 
 /* ----- MAIN PAGE ----- */
 
@@ -372,4 +388,40 @@ body {
         }
     }
 }
+.carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  scroll-snap-type: x mandatory;
+  height: 22.5rem;
+}
 
+.slide {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-align: center;
+
+  view-timeline: --slide inline;
+}
+
+.slide .card {
+  width: 100%;
+  height: 100%;
+
+  animation: parallax linear both;
+  animation-timeline: --slide;
+  animation-range: cover;
+}
+
+@keyframes parallax {
+  0% {
+    transform: translateX(-50%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}

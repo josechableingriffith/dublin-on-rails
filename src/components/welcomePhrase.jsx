@@ -14,16 +14,15 @@ function WelcomePhrase() {
         return null;
     }
 
-    if (!station) {
-        console.log("Esperando ubicación...");
+    if (station) {
+        console.log("Estación encontrada");
         return (
-        <h2>Esperando ubicación...</h2>
-    ); 
+        <h2>Welcome to <span>{station}</span></h2>
+        ); 
     }
 
-    console.log("Estación encontrada:", station);
     return (
-        <h2>Welcome to <span>{station}</span></h2>
+        <h2>Busca estación más cercana</h2>
     ); 
 }
 
