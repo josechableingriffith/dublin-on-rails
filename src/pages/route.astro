@@ -1,0 +1,35 @@
+---
+import "../styles/global.css"
+import RouteMap from "../components/route/routemap"
+import TrackingGPS from "../components/general/tracker"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <TrackingGPS client:only="react" />
+    <div id="routeModal" class="modal">
+        <div id="top-part">
+            <div id="back-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m16.192 6.344l-4.243 4.242l-4.242-4.242l-1.414 1.414L10.535 12l-4.242 4.242l1.414 1.414l4.242-4.242l4.243 4.242l1.414-1.414L13.364 12l4.242-4.242z"/></svg>
+            </div>
+            <div id="title">
+                <h1>Explore the route</h1>
+            </div>
+            <div class="subtitle">
+                <h2>Northbound</h2>
+            </div>
+        </div>
+        <div id="bottom-part">
+            <RouteMap client:load />
+            <div class="subtitle">
+                <h2>Southbound</h2>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

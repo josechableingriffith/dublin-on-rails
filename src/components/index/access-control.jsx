@@ -1,5 +1,5 @@
 import { useStore } from "@nanostores/react";
-import { $varAccessAllowed } from '../store';
+import { $varAccessAllowed } from '../../utils/store';
 import { useState } from "react";
 
 function AllowAcess() {
@@ -13,11 +13,11 @@ function AllowAcess() {
 			navigator.geolocation.getCurrentPosition(
                 (position) => {
                     $varAccessAllowed.set(true);
-                    window.location.replace("/welcome-page");
+                    window.location.replace("/welcome");
                 },
                 (error) => {
                     $varAccessAllowed.set(false);
-                    window.location.replace("/error-page");   
+                    window.location.replace("/error");   
                 },
                 {
                     enableHighAccuracy: true,

@@ -70,7 +70,6 @@ img {
                 font-family: "the-seasons";
                 font-size: 1.6rem;
                 filter: drop-shadow(0px 0px 10px rgba(34, 74, 25, 0.14));
-                font-weight: 00;
             }
         }
 
@@ -170,7 +169,6 @@ img {
                 }
             }
         }
-    }
 
     #middle-part {
         height: auto;
@@ -270,12 +268,12 @@ img {
             }
         }
     }
-
+}
 
 /* ----- MAIN PAGE ----- */
 
 body {
-    background-color: black;
+    /*background-color: black;*/
 }
 
 #header {
@@ -388,40 +386,222 @@ body {
         }
     }
 }
-.carousel {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 100%;
-  scroll-snap-type: x mandatory;
-  height: 22.5rem;
+
+/* ----- ROUTE PAGE ----- */
+
+#routeModal {
+    width: 100svw;
+    height: auto;
+
+    #top-part {
+        margin-top: 2rem;
+        height: 40svh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: sticky;
+        top: -20.5svh;
+        background-color: rgb(var(--background-color));
+        z-index: 10;
+        
+        #back-button {  
+            margin: 0 2rem;
+            position: sticky;
+            top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: end;
+            
+            svg {
+                width: 4svh;
+            }
+        }
+
+        #title {
+                margin: 0 2rem;
+                position: sticky;
+                top: 2rem;
+                display: flex;
+                align-items: center;
+                justify-content: start;
+            
+            h1 {
+                text-align: center;
+                margin: 0;
+                font-size: x-large;
+            }
+        }
+
+        .subtitle {
+            background-color: white;
+            height: 8svh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 5svh;
+            border-radius: 1.5rem 1.5rem 0 0; 
+            box-shadow: 0px -3px 3px 0px rgba(0, 0, 0, 0.2);
+            
+            h2 {
+                margin: 0;
+            }
+        }
+    }
+
+    #bottom-part {
+        padding-top: 1rem;
+        height: auto;
+        width: 100%;
+        border-radius: 0 0 1.5rem 1.5rem; 
+        box-shadow: -3px 0px 5px 1px rgba(0, 0, 0, 0.2);
+        background-color: white;
+
+        .subtitle {
+            height: 8svh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            h2 {
+                margin: 0;
+            }
+        }
+
+        #stations{
+            margin: 0 2rem;
+            overflow: scroll;
+            
+
+            #listStations {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            
+                #currentStation{
+                    background-color: rgba(73, 167, 73, 0.286);
+
+                    .dot {
+                        border: solid 0.2rem black;
+                        background-color: green;
+                    }
+                }
+
+                .rStation {
+                    display: grid;
+                    grid-template-areas: "name circle status";
+                    grid-template-columns: 6fr 1fr 3fr !important;
+                    align-items: center;
+                    border-radius: 1rem;
+                    padding: 0.8rem;
+                    
+                    .circle {
+                        grid-area: circle !important;
+                    }
+
+                    .stationName {
+                        grid-area: name !important;
+
+                        p {
+                            text-align: end;
+                            font-size: large;
+                            margin: 0;
+                            overflow: hidden;
+                            white-space: nowrap;
+                            text-overflow: ellipsis;
+                        }
+                    } 
+
+                    .status {
+                        grid-area: status !important;
+                    }
+                }
+
+                .station {
+                    display: grid;
+                    grid-template-columns: repeat(10, 1fr);
+                    align-items: center;
+                    border-radius: 1rem;
+                    padding: 0.8rem;
+
+                    .circle {
+                        grid-column-start: 1;
+                        grid-column-end: 2;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        position: relative;
+
+                        &::before {
+                            content: '';
+                            position: absolute;
+                            width: 0.3rem; /* Grosor de la línea */
+                            background-color: #888; /* Color de la línea */
+                            
+                            /* La línea se extiende hacia arriba y abajo para conectar con las otras estaciones */
+                            top: -365%; 
+                            bottom: -100%;
+                            left: 50%;
+                            transform: translateX(-50%);
+                            
+                            /* Coloca la línea detrás del punto */
+                            z-index: 0; 
+                        }
+
+                        .dot {
+                            width: 4svw;
+                            height: 4svw;
+                            border: solid 0.2rem #888;
+                            border-radius: 100%;
+
+                            background-color: white; /* Importante: fondo blanco para tapar la línea por detrás */
+            
+                            position: relative;
+                            z-index: 2; /* El punto queda por encima de la línea */
+                        }
+                    }
+
+                    .stationName {
+                        grid-column-start: 2;
+                        grid-column-end: 8;
+                        padding-inline: 1rem;
+
+                        p {
+                            font-size: large;
+                            margin: 0;
+                            overflow: hidden;
+                            white-space: nowrap;
+                            text-overflow: ellipsis;
+                        }
+                    }
+
+                    .status {
+                        grid-column-start: 8;
+                        grid-column-end: 11;
+                        text-align: end;
+
+                        p {
+                            margin: 0;
+                            font-size: small;
+                            font-weight: bolder;
+                        }
+                    }
+                }
+
+                li.station:first-child .circle::before {
+                    top: 50%;
+                }
+                
+                li.station:last-child .circle::before {
+                    bottom: 50%;
+                }
+            }
+        }
+    }
 }
 
-.slide {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  scroll-snap-align: center;
-
-  view-timeline: --slide inline;
-}
-
-.slide .card {
-  width: 100%;
-  height: 100%;
-
-  animation: parallax linear both;
-  animation-timeline: --slide;
-  animation-range: cover;
-}
-
-@keyframes parallax {
-  0% {
-    transform: translateX(-50%);
-  }
-  50% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(50%);
-  }
-}

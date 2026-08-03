@@ -1,15 +1,12 @@
 ---
 import MainLayout from "../layouts/main-layout.astro";
-import TrackingGPS from "../components/tracker";
+import TrackingGPS from "../components/general/tracker";
 
 import { STATIONS_DART } from "../data/stationsDB";
 const stations = STATIONS_DART.map( station => station.stationName + " " + station.stationID);
 
-import  Carrusel  from "../components/carrusel"
 
-import  Sliders  from "../components/welcomeSlides"
-
-
+import {EstacionesLinea} from "./test"
 
 
 ---
@@ -24,6 +21,7 @@ import  Sliders  from "../components/welcomeSlides"
 		{stations.map(individual => <li>{individual}</li>)}
 	</ul>
 
-<Carrusel client:only="react" />
+<EstacionesLinea client:only="react" />
+
 	
 </MainLayout>

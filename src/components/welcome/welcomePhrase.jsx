@@ -1,5 +1,5 @@
 import { useStore } from "@nanostores/react";
-import { $varActualStation } from '../store';
+import { $varActualStation } from '../../utils/store';
 import { useState, useEffect } from "react";
 
 function WelcomePhrase() {

@@ -1,5 +1,5 @@
 import { useStore } from "@nanostores/react";
-import { $varActualStation } from '../store';
+import { $varActualStation } from '../../utils/store';
 
 function WelcomeButton() {
     const station = useStore($varActualStation);
@@ -11,7 +11,7 @@ function WelcomeButton() {
     }
     else {
         const redirection  = () => {
-            window.location.href="/main-page";
+            window.location.href="/journey";
         }
         return (
             <button onClick={redirection}>Start journey</button>

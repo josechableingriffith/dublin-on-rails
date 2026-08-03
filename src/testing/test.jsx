@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { STATIONS_DART } from "../data/stationsDB";
+
 
 // Ejemplo de lista de estaciones en formato JSON
 const estacionesData = [
@@ -12,18 +14,18 @@ const estacionesData = [
 
 export const EstacionesLinea = () => {
   // Índice de la estación actual (por defecto la primera o segunda)
-  const [indiceActual, setIndiceActual] = useState(1); // 1 = Sutton
+  const [indiceActual, setIndiceActual] = useState(12); // 1 = Sutton
 
   // Muestra 3 estaciones visibles alrededor de la estación actual
   // Si estamos en la primera, muestra [0, 1, 2]
   let inicio = Math.max(0, indiceActual - 1);
-  if (inicio + 3 > estacionesData.length) {
-    inicio = Math.max(0, estacionesData.length - 3);
+  if (inicio + 3 > STATIONS_DART.length) {
+    inicio = Math.max(0, STATIONS_DART.length - 3);
   }
-  const estacionesVisibles = estacionesData.slice(inicio, inicio + 3);
+  const estacionesVisibles = STATIONS_DART.slice(inicio, inicio + 3);
 
   const avanzar = () => {
-    if (indiceActual < estacionesData.length - 1) {
+    if (indiceActual < STATIONS_DART.length - 1) {
       setIndiceActual(indiceActual + 1);
     }
   };
@@ -43,12 +45,12 @@ export const EstacionesLinea = () => {
 
         <div style={styles.stationsList}>
           {estacionesVisibles.map((estacion) => {
-            const indexOriginal = estacionesData.findIndex(e => e.id === estacion.id);
+            const indexOriginal = STATIONS_DART.findIndex(e => e.stationID === estacion.stationID);
             const esActual = indexOriginal === indiceActual;
 
             return (
               <div 
-                key={estacion.id} 
+                key={estacion.stationID} 
                 style={styles.stationItem}
                 onClick={() => setIndiceActual(indexOriginal)}
               >
@@ -61,7 +63,7 @@ export const EstacionesLinea = () => {
                 />
                 {/* Nombre de la estación */}
                 <span style={styles.stationName}>
-                  {estacion.nombre}
+                  {estacion.stationName}
                 </span>
               </div>
             );
@@ -70,7 +72,7 @@ export const EstacionesLinea = () => {
           {/* Flecha indicadora de dirección/avance */}
           <button 
             onClick={avanzar} 
-            disabled={indiceActual === estacionesData.length - 1}
+            disabled={indiceActual === STATIONS_DART.length - 1}
             style={styles.arrowButton}
             title="Siguiente estación"
           >
@@ -82,7 +84,7 @@ export const EstacionesLinea = () => {
       {/* Botón / Sección lateral "Full route" */}
       <button 
         style={styles.fullRouteButton} 
-        onClick={() => alert(`Estación actual: ${estacionesData[indiceActual].nombre}`)}
+        onClick={() => alert(`Estación actual: ${STATIONS_DART[indiceActual].stationName}`)}
       >
         Full route
       </button>
