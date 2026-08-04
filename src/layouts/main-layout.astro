@@ -1,7 +1,7 @@
 ---
 import DeviceChecker from "../components/general/device-control";
 import TrackingGPS from "../components/general/tracker";
-import Footer from "../components/general/footer";
+import Footer from "../components/general/footer.astro";
 import Header from "../components/general/header.astro";
 
 const { title } = Astro.props;
@@ -22,8 +22,7 @@ import '../styles/global.css'
     <div id="slot">
         <Header />
         <slot></slot>
-        <Footer client:only="react" />
+        <Footer />
     </div>
-    
-</body>
+</body> 
 </html>

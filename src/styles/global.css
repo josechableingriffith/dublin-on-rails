@@ -389,14 +389,23 @@ body {
 
 /* ----- ROUTE PAGE ----- */
 
-#routeModal {
+#myModal {
     width: 100svw;
-    height: auto;
-
+    height: 100svh;
+    display: none;
+    position: fixed;
+    z-index: 1; /* Sit on top */
+  left: 0;
+    overflow: scroll;
+    top: 0;
+    -webkit-animation-name: slideIn;
+  -webkit-animation-duration: 0.8s;
+  animation-name: slideIn;
+  animation-duration: 0.8s;
+  
+    
     #top-part {
-        margin-top: 2rem;
         height: 40svh;
-        width: 100%;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -605,3 +614,13 @@ body {
     }
 }
 
+/* Add Animation */
+@-webkit-keyframes slideIn {
+  from {bottom: -100svh; opacity: 0} 
+  to {bottom: 0; opacity: 1}
+}
+
+@keyframes slideIn {
+  from {bottom: -100svh; opacity: 0}
+  to {bottom: 0; opacity: 1}
+}
