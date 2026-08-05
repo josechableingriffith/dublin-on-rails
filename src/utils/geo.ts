@@ -6,7 +6,7 @@ function toRad(d) { // To transform into radians
     return d * Math.PI / 180;
 }
 
-function getDistanceBetween(userLatitude, userLongitude, stationLatitude, stationLongitude) { // Function to calculate distance between user and each station
+export function getDistanceBetween(userLatitude, userLongitude, stationLatitude, stationLongitude) { // Function to calculate distance between user and each station
 
     const R = 6371; // earth ratio
     

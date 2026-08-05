@@ -395,14 +395,13 @@ body {
     display: none;
     position: fixed;
     z-index: 1; /* Sit on top */
-  left: 0;
+    left: 0;
     overflow: scroll;
     top: 0;
     -webkit-animation-name: slideIn;
-  -webkit-animation-duration: 0.8s;
-  animation-name: slideIn;
-  animation-duration: 0.8s;
-  
+    -webkit-animation-duration: 0.8s;
+    animation-name: slideIn;
+    animation-duration: 0.8s;
     
     #top-part {
         height: 40svh;
@@ -504,9 +503,6 @@ body {
                     display: grid;
                     grid-template-areas: "name circle status";
                     grid-template-columns: 6fr 1fr 3fr !important;
-                    align-items: center;
-                    border-radius: 1rem;
-                    padding: 0.8rem;
                     
                     .circle {
                         grid-area: circle !important;
@@ -567,9 +563,7 @@ body {
                             height: 4svw;
                             border: solid 0.2rem #888;
                             border-radius: 100%;
-
                             background-color: white; /* Importante: fondo blanco para tapar la línea por detrás */
-            
                             position: relative;
                             z-index: 2; /* El punto queda por encima de la línea */
                         }
@@ -605,6 +599,35 @@ body {
                 li.station:first-child .circle::before {
                     top: 50%;
                 }
+
+                li.station:nth-child(-n + 2) .circle::before {
+                    top: 50%;
+                }
+
+                li.station:nth-child(6) .circle::before {
+                    bottom: 50%;
+                }
+
+                li.station:nth-child(6) .circle {
+                &::after {
+                    content: '';
+                    position: absolute;
+                    
+                    /* Ancho necesario para cruzar desde la columna de la derecha hasta la izquierda */
+                    width: calc(600%); 
+                    height: 1.8rem; /* Altura de la curva hacia abajo */
+                    
+                    /* Dibujar la esquina inferior izquierda con borde */
+                    border-right: 0.3rem solid #888;
+                    border-bottom: 0.3rem solid #888;
+                    border-bottom-right-radius: 1rem; /* Curva elegante en el codo */
+                    
+                    right: 43%;
+                    top: 50%;
+                    z-index: 1;
+                    pointer-events: none;
+                }
+            }
                 
                 li.station:last-child .circle::before {
                     bottom: 50%;

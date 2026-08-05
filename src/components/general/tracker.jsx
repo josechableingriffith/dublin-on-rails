@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { getClosestStation } from "../../utils/geo";
 import { STATIONS_DART } from "../../data/stationsDB";
-import { $varActualStation, $varAccessAllowed, $varNextStation, $varDirection } from '../../utils/store';
+import { $varUserCoords, $varActualStation, $varAccessAllowed, $varNextStation, $varDirection } from '../../utils/store';
 
 function TrackingGPS() {	
 	useEffect(() => {
@@ -12,6 +12,11 @@ function TrackingGPS() {
 
 					const userLat = position.coords.latitude;
                     const userLng = position.coords.longitude;
+
+					$varUserCoords.set({
+						latitude: userLat,
+						longitude: userLng
+					});
 
 					const closestStation = getClosestStation(userLat, userLng);
 
