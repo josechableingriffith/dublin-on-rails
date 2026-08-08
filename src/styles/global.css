@@ -278,15 +278,18 @@ body {
 
 #header {
     height: 7svh;
-    position: relative;
+    width: 100svw;
+    position: fixed;
+    top: 0;
+    z-index: 10;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 2rem;
     background-color: rgb(var(--background-color));
     box-shadow: 0px 3px 5px 1px rgba(0, 0, 0, 0.2);
 
     #logo {
+        padding-left: 2rem;
         height: 80%;
         width: auto;
 
@@ -296,6 +299,7 @@ body {
     }
 
     #burger-menu {
+        padding-right: 2rem;
         height: 4svh;
         width: auto;
 
@@ -306,68 +310,359 @@ body {
 }
 
 #mainPage {
-    height: 86svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 2rem;
+    position: relative;
+    top: 7svh;
+    height: auto;
 
     #top-part {
-        padding: 2rem 2rem 0 2rem;
-        
-        #station-info {
-            text-align: center;
-            color: white;
-            font-family: "the-seasons";
-        }
-    } 
-
-    #bottom-part {
+        position: sticky;
+        top: -17svh;
+        height: 65svh;
         display: flex;
         flex-direction: column;
-        justify-content: end;
-        gap: 2rem;
+        justify-content: space-between;
+        background-image: url(/stations-content/malahide/malahide.jpg);
+        background-size: cover;
+        background-position: 0;
+        background-attachment: fixed;
+
+        #station-title {
+            position: sticky;
+            top: 7svh;
+            height: 20svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 19svh;
+
+            h1, h2 {
+                margin: 0;
+            }
+        }
 
         #station-audio {
-            height: 5svh;
-            padding: 2rem;
-            margin: 0 1rem;
+            position: sticky;
+            top: 25.5svh;
+            height: 13svh;
+            margin-inline: 3.5svh; 
             border-radius: 1.5rem;
             background-color: white;
             box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.2);
         }
 
-        #station-menu {
-            height: 30svh;
-            padding: 2rem;
-            border-radius: 1.5rem 1.5rem 0 0;
+        #card-title {
+            position: sticky;
+            top: 42svh;
+            height: 7svh;
             background-color: white;
-            box-shadow: 0px -3px 5px 1px rgba(0, 0, 0, 0.2);
-        }
-
-        #station-background {
-            position: absolute;
-            top: 7svh;
-            height: 86svh;
-            width: 100%;
-            z-index: -1;
-            overflow: hidden;
-
-            img {
-                filter: opacity(85%);
-                max-width: none !important;
-                height: 100svh;
-                width: auto;
+            border-radius: 1rem 1rem 0 0;
+            padding-inline: 3.5svh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+            h3 {
+                font-size: large;
+                font-weight: 700;
             }
         }
     }
+
+    #bottom-part {
+        width: 100%;
+        height: auto;
+        background-color: white;
+        padding-bottom: 10.5svh;
+
+        #station-menu {
+            padding-inline: 3.5svh;
+            display: flex;
+            flex-direction: column;
+            
+
+            .cardSubtitle {
+                h5 {
+                    font-size: medium;
+                    margin-block: 1.5svh;
+                }
+            }
+
+            #featurePlace {
+                display: flex;
+                flex-direction: column;
+                gap: 2svh;
+                margin-bottom: 2svh;
+
+                .place {
+                    height: 17svh;
+                    display: flex;
+                    border-radius: 0.5rem;
+                    background-image: url(/stations-content/malahide/malahide.jpg);
+                    background-size: cover;
+                    background-position: center;
+                    
+
+                    .info-place {
+                        border-radius: 0.5rem;
+                        height: 17svh;
+                        width: 85%;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-around;
+                        padding-left: 1rem;
+                        color: white;
+                        background: linear-gradient(90deg,rgba(34, 74, 25, .80) 50%, rgba(252, 249, 249, 0) 100%);
+
+                        .lable-place {
+                            height: 30%;
+                            display: flex;
+                            align-items: center;
+                            font-size: large;  
+                            gap: .5rem;
+                            font-weight: 400;
+                            
+                            p {
+                                margin: 0;
+                            }
+                            
+                            svg {
+                                color: gold;
+                                height: 70%;
+                            }
+                        }
+
+                        .name-place{
+                            font-weight: 100;
+                            margin: 0;
+                            font-size: xx-large;
+                        }
+                    }
+                    
+                    .btn-place {
+                        height: 14svh;
+                        width: 10%;
+                        display: flex;
+                        justify-content: center;
+                        align-items: end;
+
+                        svg {
+                            color: white;
+                            width: 60%;
+                        }
+                    }
+                }
+            }
+
+            #otherPlaces {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                justify-content: space-between;
+
+                .place {
+                    height: 12svh;
+                    width: 100%;
+                    border-radius: 0.5rem;
+                    display: flex;
+                    align-items: end;
+                    justify-content: space-between;
+                    background-image: url(/stations-content/malahide/malahide.jpg);
+                    background-size: cover;
+                    background-position: center;
+
+                    p {
+                        padding: 2svh;
+                        margin: 0;
+                        font-size: large;
+                        background: linear-gradient(90deg,rgba(34, 74, 25, .80) 50%, rgba(252, 249, 249, 0) 100%);
+                        height: 8svh;
+                        color: white;
+                        border-radius: 0.5rem;
+                        width: 90%;
+                        display: flex;
+                        align-items: center;
+                    }
+                }
+
+                .btn-place {
+                    height: 12svh;
+                    width: 10%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    svg {
+                        color: white;
+                        width: 60%;
+                    }
+                }
+            }
+        }
+    }
+    
+    /*
+    height: auto;
+    width: 100svw;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    top: 7svh;
+
+    #top-part {
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        gap: 20svh;
+
+        #station-title {
+            height: 15svh;
+            font-family: "the-seasons";
+            position: sticky;
+            top: 7svh;
+        }
+
+        #station-info {
+            display: flex;
+            flex-direction: column;
+
+            #station-audio {
+               
+                margin: 3.5svh;
+                height: 10svh;
+                border-radius: 1.5rem;
+                background-color: white;
+                box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.2);
+            }
+
+            #cardTitle {
+                position: sticky;
+                top: 49svh;
+                background-color: white;
+                border-radius: 1.5rem 1.5rem 0 0;
+                box-shadow: 0px -3px 5px 1px rgba(0, 0, 0, 0.2);
+                padding: 2svh 3.5svh;
+
+                h4 {
+
+                    margin-block: 1.5svh;
+                }
+            }
+        }
+    } 
+
+    #bottom-part {
+        #station-menu {
+            z-index: -10;
+            background-color: white;
+            padding-block: 0 10.5svh;
+            padding-inline: 3.5svh;
+            display: flex;
+            flex-direction: column;
+            
+
+            .cardSubtitle {
+                h5 {
+                    margin-block: 1.5svh;
+                }
+            }
+
+            #featurePlace {
+                display: flex;
+                flex-direction: column;
+                gap: 2svh;
+                margin-bottom: 2svh;
+
+                .place {
+                    height: 15svh;
+                    display: flex;
+                    border-radius: 0.5rem;
+                    background-color: #484a47;
+
+                    .info-place {
+                        height: 15svh;
+                        width: 85%;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-around;
+                        padding-left: 1rem;
+
+                        .lable-place {
+                            height: 30%;
+                            display: flex;
+                            align-items: center;
+                            font-size: large;  
+                            gap: .5rem;
+                            
+                            p {
+                                margin: 0;
+                            }
+                            
+                            svg {
+                                height: 70%;
+                            }
+                        }
+
+                        .name-place{
+                            margin: 0;
+                            font-size: xx-large;
+                        }
+                    }
+                    
+                    .btn-place {
+                        height: 12svh;
+                        width: 10%;
+                        display: flex;
+                        justify-content: center;
+                        align-items: end;
+
+                        svg {
+                            width: 60%;
+                        }
+                    }
+
+                    .bg-place {
+                        position: relative;
+                        z-index: -1;
+                    }
+                }
+            }
+
+            #otherPlaces {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                justify-content: space-between;
+
+                .place {
+                    height: 12svh;
+                    width: 100%;
+                    background-color: red;
+                    border-radius: 0.5rem;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: end;
+
+                    p {
+                        padding: 2svh;
+                        margin: 0;
+                        font-size: large;
+                    }
+                }
+            }
+        }
+    }*/
 }
 
 #footer {
+    z-index: 10;
     height: 7svh;
     width: 100%;
+    position: fixed;
+    bottom: 0;
     display: flex;
     background-color: rgb(var(--background-color));
+    box-shadow: 0px -3px 5px 1px rgba(0, 0, 0, 0.2);
     
     #route {
         width: 70%;
@@ -382,26 +677,28 @@ body {
             border: none;
             font-size: larger;
             background-color: rgb(var(--background-color));
-            box-shadow: -3px 0px 5px 1px rgba(0, 0, 0, 0.2);
+            box-shadow: 0px 3px 5px 1px rgba(0, 0, 0, 0.2);
+            color: black;
         }
     }
 }
 
-/* ----- ROUTE PAGE ----- */
+/* ----- ROUTE ----- */
 
 #myModal {
     width: 100svw;
     height: 100svh;
-    display: none;
     position: fixed;
-    z-index: 1; /* Sit on top */
+    overflow-y: scroll;
+    overflow-x: hidden;
+    z-index: 20; 
     left: 0;
-    overflow: scroll;
     top: 0;
-    -webkit-animation-name: slideIn;
-    -webkit-animation-duration: 0.8s;
-    animation-name: slideIn;
-    animation-duration: 0.8s;
+    bottom: 0;
+    visibility: hidden;
+    transform: translateY(100svh);
+    
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, visibility 0.4s;
     
     #top-part {
         height: 40svh;
@@ -494,7 +791,7 @@ body {
                     background-color: rgba(73, 167, 73, 0.286);
 
                     .dot {
-                        border: solid 0.2rem black;
+                        border: solid 0.2rem 224A19;
                         background-color: green;
                     }
                 }
@@ -546,10 +843,10 @@ body {
                             content: '';
                             position: absolute;
                             width: 0.3rem; /* Grosor de la línea */
-                            background-color: #888; /* Color de la línea */
+                            background-color: #85B21F; /* Color de la línea */
                             
                             /* La línea se extiende hacia arriba y abajo para conectar con las otras estaciones */
-                            top: -365%; 
+                            top: -500%; 
                             bottom: -100%;
                             left: 50%;
                             transform: translateX(-50%);
@@ -561,7 +858,7 @@ body {
                         .dot {
                             width: 4svw;
                             height: 4svw;
-                            border: solid 0.2rem #888;
+                            border: solid 0.2rem #224A19;
                             border-radius: 100%;
                             background-color: white; /* Importante: fondo blanco para tapar la línea por detrás */
                             position: relative;
@@ -618,8 +915,8 @@ body {
                     height: 1.8rem; /* Altura de la curva hacia abajo */
                     
                     /* Dibujar la esquina inferior izquierda con borde */
-                    border-right: 0.3rem solid #888;
-                    border-bottom: 0.3rem solid #888;
+                    border-right: 0.3rem solid #85B21F;
+                    border-bottom: 0.3rem solid #85B21F;
                     border-bottom-right-radius: 1rem; /* Curva elegante en el codo */
                     
                     right: 43%;
@@ -637,13 +934,7 @@ body {
     }
 }
 
-/* Add Animation */
-@-webkit-keyframes slideIn {
-  from {bottom: -100svh; opacity: 0} 
-  to {bottom: 0; opacity: 1}
-}
-
-@keyframes slideIn {
-  from {bottom: -100svh; opacity: 0}
-  to {bottom: 0; opacity: 1}
+#myModal.show {
+    visibility: visible;
+    transform: translateY(0);
 }

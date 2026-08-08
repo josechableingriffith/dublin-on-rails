@@ -1,7 +1,5 @@
 import { STATIONS_DART } from "../data/stationsDB"; // Get database
 
-const stations = STATIONS_DART
-
 function toRad(d) { // To transform into radians 
     return d * Math.PI / 180;
 }
@@ -24,10 +22,25 @@ export function getDistanceBetween(userLatitude, userLongitude, stationLatitude,
     return result;
 }
 
-export function getClosestStation(userLatitude:number, userLongitude:number) { // Function that get the user position and calculate the closest station
-    const closestStation = STATIONS_DART.find((station) => { 
-        const distance = getDistanceBetween(userLatitude, userLongitude, station.latitude, station.longitude);
-        return distance < 0.1
-    })
-    return closestStation ? closestStation.stationName : null;
+export function getClosestStation(userLatitude, userLongitude) {
+    const THRESHOLD_METERS = 200; // Distancia máxima para considerar que "llegó" a la estación
+    
+    let closestStation = null;
+    let minDistance = Infinity;
+
+    for (const station of STATIONS_DART) {
+        const dist = getDistanceBetween(userLatitude, userLongitude, station.latitude, station.longitude) * 1000; // en metros
+
+        if (dist < minDistance) {
+            minDistance = dist;
+            closestStation = station.stationName;
+        }
+    }
+
+    // Solo retornamos la estación si el usuario está físicamente DENTRO del área de la estación
+    if (minDistance <= THRESHOLD_METERS) {
+        return closestStation;
+    }
+
+    return null; // Está en el trayecto libre entre estaciones
 }
