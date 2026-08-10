@@ -54,6 +54,7 @@ function MainPhrase() {
         <div id="station-title">
             <h2>You have arrived at</h2>
             <h1>{actualStation}</h1>
+            <h3>{$varActualStation.stationID}</h3>
         </div>
     );
 }
