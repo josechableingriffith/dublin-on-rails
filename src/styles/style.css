@@ -1,0 +1,549 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+@import url("https://use.typekit.net/gnr2wmw.css");
+
+:root {
+    --background-color: 246, 242, 233, 1;
+    --mainColor: 34, 74, 25, 1;
+    --softColor: 133, 178, 31, 1;
+}
+
+body {
+    background-color: rgb(var(--background-color));
+    margin: 0;
+    font-family: "Manrope";
+}
+
+/* ----- INDEX ----- */
+
+#indexPage {
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    background-image: url(/assets/index-photo.jpg);
+    background-repeat: no-repeat;
+    background-size: auto 40svh;
+
+    #gradient {
+        content: '';
+        height: 5svh;
+        background: linear-gradient(0deg, rgba(var(--background-color)) 0%,  rgba(0,0,0,0) 100%) ;
+    }
+
+    #mainbox {
+        height: 60svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3.5svh;
+        padding-inline: 3.5svh;
+        padding-top: 2svh;
+        padding-bottom: 3.5svh;
+        background-color: rgb(var(--background-color));
+        
+        img {
+            height: 17svh;
+            filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.321));
+        }
+
+        #description {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            h2 {
+                text-align: center;
+                margin: 0;
+                font-family: "the-seasons";
+                font-size: 1.6rem;
+                filter: drop-shadow(0px 0px 10px rgba(34, 74, 25, 0.14));
+            }
+        }
+
+        #features {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .individual-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 33%;
+        }
+        .icon {
+            width: 5svw;
+            height: 5svw;
+            padding: 1rem;
+            border-radius: 50px;
+            background-color: white;
+            box-shadow: 0 2px 5px 0.5px rgba(0, 0, 0, .4);
+            display: flex;
+            justify-content: center;
+            color: #224A19;
+        }
+
+        .feature {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+
+        #button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+
+            button {
+                width: 100%;
+                padding: 1.3rem 2rem;
+                border-radius: 3rem;
+                border: none;
+                background-color: #224A19;
+                color: white;
+                font-size: larger;
+                box-shadow: 0 2px 5px 0.5px rgba(0, 0, 0, .4);
+            }
+            button:disabled {
+                background-color: #484a47;
+            }
+        }
+    }
+} 
+
+/* ----- HEADER ----- */
+
+header {
+    height: 9svh;
+    width: 100svw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(var(--background-color));
+    box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.3);
+
+    #logo {
+        padding-left: 3.5svh;
+        height: 6svh;
+        width: auto;
+
+        img {
+            height: 100%;
+        }
+    }
+
+    #settingsBtn {
+        padding-right: 3.5svh;
+
+        svg {
+            height: 3svh;
+            width: auto;
+            color: rgb(var(--mainColor));
+        }
+
+        button {
+            background: none;
+            border: none;
+        }
+    }
+}
+
+/* ----- FOOTER ----- */
+
+footer {
+    visibility: hidden;
+    height: 9svh;
+    width: 100svw;
+    position: fixed;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    background-color: rgb(var(--background-color));
+    box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.3);
+
+    #route {
+        width: 70%;
+    }
+
+    #button {
+        max-width: 30%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1svh;
+        background-color: rgb(var(--background-color));
+        box-shadow: -2px 0px 5px 1px rgba(0, 0, 0, 0.2);
+
+        svg {
+            width: 20%;
+        }
+
+        button {
+            color: black;
+            border: none;
+            font-size: small;   
+            background: none;         
+        }
+    }
+}
+
+/* ----- MAIN PAGE ----- */
+
+.contentBody {
+    max-width: 100svw;
+    max-height: 91svh;
+}
+
+#welcomePage {
+    height: 91svh;
+    background-image: url(/assets/index-photo.jpg);
+    background-size: auto 65vh;
+    background-position: 50% -30%;
+    background-repeat: no-repeat;
+    background-color: rgba(0,0,0,0.3);
+    background-blend-mode: darken;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    #title {
+        text-align: center;
+        flex-grow: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        
+        h1, h2 {
+            font-weight: 700;
+            color: white;
+            text-shadow: 0px 0px 10px rgba(0, 0, 0, 1);
+            margin: 0;
+            font-family: "the-seasons";
+        }
+    }
+
+    #elements {
+        display: flex;
+        padding: 3.5svh;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        background: linear-gradient(0deg, rgba(var(--background-color)) 70%, rgba(255, 255, 255, 0) 95%);
+
+        #slider {
+            width: 100%;
+            height: 20svh;
+            background-image: url(/stations-content/malahide/malahide.jpg);
+            background-size: 50%;
+            background-position: right;
+            background-repeat: no-repeat;
+            border-radius: 1rem;
+
+            #info {
+                height: 16svh;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding-inline: 2svh;
+                padding-block: 2svh;
+                border-radius: 1rem;
+                background: linear-gradient(90deg,rgba(34, 74, 25, 1) 50%, rgba(252, 249, 249, 0) 70%);
+                color: white;
+                
+
+                #placeName {
+                    font-family: "the-seasons";
+                    font-weight: 700;
+                    font-size: large;
+                    width: 50%;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                }
+
+                #label {
+                    font-size: small;
+                    padding: 0.5rem 1rem;
+                    color: black;
+                    width: fit-content;
+                    border-radius: 3rem;
+                    background-color: rgb(var(--background-color));
+                }
+            }
+            
+            p {
+                margin: 0;
+            }
+        }
+
+        #closestStation {  
+            #heading {
+                font-weight: bold;
+            }
+            
+            #station {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem;
+                border-radius: 1rem;
+                gap: 1rem;
+                border: 1px solid black;
+
+                #infoStation {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                    p {
+                        font-size: large;
+                        margin: 0;
+                        width: 30%;
+                        text-align: center;
+                        text-wrap: balance;
+                    }
+
+                    svg {
+                        width: 10%;
+                        color: rgb(var(--mainColor));
+                        background-color: rgb(237, 227, 210);
+                        border-radius: 50%;
+                        padding: 0.5rem;
+                    }
+                }
+
+                #btnStation {
+                    width: 60%;
+                    padding: 0.7rem;
+                    border-radius: 2rem;
+                    text-align: center;
+                    background-color: rgb(var(--mainColor));
+
+                    a {
+                        color: white;
+                        list-style: none;
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+    }
+}
+
+#travellingPage {
+    position: relative;
+    top: 9svh;
+    height: auto;
+    background-image: url(/stations-content/malahide/malahide.jpg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: rgba(0, 0, 0, 0.3);
+    background-blend-mode: darken;
+
+    #footer {
+        visibility: visible;
+    }
+
+    #top-part {
+        position: sticky;
+        top: -10.5svh;
+        min-height: 40.5svh;
+        max-height: 60svh;
+        width: 100svw;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+       
+
+        #station-title {
+            position: sticky;
+            top: 3.5svh;
+            height: 10svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-block: 3.5svh;
+            padding-block: 9svh 10.5svh;
+            
+            h1, h2 {
+                font-weight: 700;
+                color: white;
+                text-shadow: 0px 0px 10px rgba(0, 0, 0, 1);
+                margin: 0;
+                font-family: "the-seasons";
+            }
+        }
+
+        #station-audio {
+            position: sticky;
+            top: 10.5svh;
+            height: 13svh;
+            margin-inline: 3.5svh;
+            border-radius: 1.5rem;
+            background-color: white;
+            box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.2);
+        }
+
+        #card-title {
+            position: sticky;
+            top: 20.5svh;
+            height: 7svh;
+            background-color: white;
+            border-radius: 1rem 1rem 0 0;
+            margin-top: 3.5svh;
+            padding-inline: 3.5svh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+            h3 {
+                font-size: large;
+                font-weight: 700;
+            }
+        }
+    }
+
+    #bottom-part {
+        width: 100%;
+        max-height: 87.5svh;
+        background-color: white;
+        display: flex;
+        
+        
+        #station-menu {
+            overflow-y: scroll;
+            overscroll-behavior: contain;
+            padding-inline: 3.5svh;
+            padding-bottom: 12.5svh;
+            display: flex;
+            flex-direction: column;
+
+            .cardSubtitle {
+                h5 {
+                    font-size: medium;
+                    margin-block: 1.5svh;
+                }
+            }
+
+            #featurePlace {
+                display: flex;
+                flex-direction: column;
+                gap: 2svh;
+                margin-bottom: 2svh;
+
+                .place {
+                    height: 17svh;
+                    display: flex;
+                    border-radius: 0.5rem;
+                    background-image: url(/stations-content/malahide/malahide.jpg);
+                    background-size: cover;
+                    background-position: center;
+                    
+
+                    .info-place {
+                        border-radius: 0.5rem;
+                        height: 17svh;
+                        width: 85%;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-around;
+                        padding-left: 1rem;
+                        color: white;
+                        background: linear-gradient(90deg,rgba(34, 74, 25, .80) 50%, rgba(252, 249, 249, 0) 100%);
+
+                        .lable-place {
+                            height: 30%;
+                            display: flex;
+                            align-items: center;
+                            font-size: large;  
+                            gap: .5rem;
+                            font-weight: 400;
+                            
+                            p {
+                                margin: 0;
+                            }
+                            
+                            svg {
+                                color: gold;
+                                height: 70%;
+                            }
+                        }
+
+                        .name-place{
+                            font-weight: 100;
+                            margin: 0;
+                            font-size: xx-large;
+                        }
+                    }
+                    
+                    .btn-place {
+                        height: 14svh;
+                        width: 10%;
+                        display: flex;
+                        justify-content: center;
+                        align-items: end;
+
+                        svg {
+                            color: white;
+                            width: 60%;
+                        }
+                    }
+                }
+            }
+
+            #otherPlaces {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                justify-content: space-between;
+
+                .place {
+                    height: 12svh;
+                    width: 100%;
+                    border-radius: 0.5rem;
+                    display: flex;
+                    align-items: end;
+                    justify-content: space-between;
+                    background-image: url(/stations-content/malahide/malahide.jpg);
+                    background-size: cover;
+                    background-position: center;
+
+                    p {
+                        padding: 2svh;
+                        margin: 0;
+                        font-size: large;
+                        background: linear-gradient(90deg,rgba(34, 74, 25, .80) 50%, rgba(252, 249, 249, 0) 100%);
+                        height: 8svh;
+                        color: white;
+                        border-radius: 0.5rem;
+                        width: 90%;
+                        display: flex;
+                        align-items: center;
+                    }
+                }
+
+                .btn-place {
+                    height: 12svh;
+                    width: 10%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    svg {
+                        color: white;
+                        width: 60%;
+                    }
+                }
+            }
+        }
+    }
+}

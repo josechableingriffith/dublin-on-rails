@@ -30,7 +30,7 @@ export interface TrainStation {
 //    return "Info:" + station.stationName
 // }
 
-export const STATIONS_DART = [
+export const STATIONS = [
     {
         stationName: "Malahide",
         stationID: 12,
