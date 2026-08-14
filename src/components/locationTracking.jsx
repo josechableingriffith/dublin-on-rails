@@ -83,24 +83,53 @@ function TrackingLocationUser() {
 
                             const isMovingNorth = userLat > currStationObj.latitude;
 
-                            if (isMovingNorth) {
+                            // ----------- Junction -----------
 
-                                $varDirection.set("north");
-                                
-                                const nextObj = STATIONS[currIndex - 1];
-                                const nextName = nextObj ? nextObj.stationName : null;
+                            if (jusLeavingStation.includes("Howth Junction & Donaghmede")) {
 
-                                $varNextStation.set(nextName);
+                                if (!isMovingNorth) {
 
-                            } else {
+                                    $varDirection.set("south");
 
-                                $varDirection.set("south");
+                                    const southStation = STATIONS.find(s => s.stationName.includes("Kilbarrack"));
+                                    
+                                    $varNextStation.set(southStation ? southStation.stationName : "Kilbarrack");
+                                }
 
-                                const nextObj = STATIONS[currIndex + 1];
-                                const nextName = nextObj ? nextObj.stationName : null;
+                                else {
+                                    $varDirection.set("north");
 
-                                $varNextStation.set(nextName);
-                                
+                                    const isHeadingEast = userLng > -6.1541;
+
+                                    if (isHeadingEast) {
+                                        $varNextStation.set("Bayside");
+                                    } else {
+                                        $varNextStation.set("Clongriffin");
+                                    }
+
+                                }
+                            }
+                            
+                            else {
+                                if (isMovingNorth) {
+
+                                    $varDirection.set("north");
+                                    
+                                    const nextObj = STATIONS[currIndex - 1];
+                                    const nextName = nextObj ? nextObj.stationName : null;
+
+                                    $varNextStation.set(nextName);
+
+                                } else {
+
+                                    $varDirection.set("south");
+
+                                    const nextObj = STATIONS[currIndex + 1];
+                                    const nextName = nextObj ? nextObj.stationName : null;
+
+                                    $varNextStation.set(nextName);
+
+                                }
                             }
                         }
 

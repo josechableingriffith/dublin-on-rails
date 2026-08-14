@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useStore } from "@nanostores/react";
 import {    $varClosestStation, 
             $varClosestStationDist, 
@@ -8,10 +8,14 @@ import {    $varClosestStation,
         } from '../utils/store';
 import { STATIONS } from "../data/stationsData";
 import  Footer  from "../components/footer";
+import StationAudio from "../components/audioStation"
 
 // --------- Welcome Page --------- //
 
-function WelcomePage({closestStation, closestStationDist}){
+function WelcomePage({closestStation, closestStationDist, closestStationData}){
+    
+    const { mapsLink } = closestStationData;
+
     return (
         <div id="welcomePage" className="contentBody">
             <div id="title">
@@ -36,7 +40,7 @@ function WelcomePage({closestStation, closestStationDist}){
                             <p id="distance">{closestStationDist}</p>
                         </div>
                         <div id="btnStation">
-                            <a href="#" target="_blank">Google Maps</a>
+                            <a href={mapsLink} target="_blank">Google Maps</a>
                         </div>
                     </div>
                 </div>
@@ -49,7 +53,7 @@ function WelcomePage({closestStation, closestStationDist}){
 
 function StationPage({stationData}){
     return (
-        <div id="stationPage" classNameName="contentBody">
+        <div id="stationPage" className="contentBody">
             s
         </div>
     );
@@ -57,75 +61,91 @@ function StationPage({stationData}){
 
 // --------- Traveling Page --------- //
 
-function TravellingPage({previousStation, nextStation, children}){
+function TravellingPage({nextStation, nextStationData, children}){
+
+    const { stationName, info, placesToVisit, placesToEat, bg } = nextStationData;
+
     return (
         <div id="travellingPage" className="contentBody">
-            <div id="top-part">
+            <div id="top-part"
+                style={{ '--bg-station': `url('/stations-content/${nextStation?.toLowerCase()}/${bg}')` }}
+            >
                 <div id="station-title">
-                    <h2>On your way to </h2>
-                    <h1>Conolly Station</h1>
+                    <h2>On your way to</h2>
+                    <h1>{nextStation ? nextStation :"the next station"}</h1>
                 </div>
                 <div id="station-audio">
-                    <audio autoPlay>
-                        <source src="stations-content/malahide/malahide-audio.aac" type="audio/aac" />
-                        Your browser does not support the audio element.
-                    </audio>
+                    <StationAudio audioSrc={`/stations-content/${nextStation?.toLowerCase()}/${nextStation?.toLowerCase()}-audio.mp3`}/>
                 </div>
                 <div id="card-title">   
-                    <h3>Explore Malahide Station</h3>
+                    <h3>Explore {nextStation ? nextStation :"the next station"}</h3>
                     <button>See more</button>
                 </div>
             </div>
             <div id="bottom-part">
                 <div id="station-menu">
-                    <div id="featurePlace">
-                        <div className="place">
-                            <div className="info-place">
-                                <div className="lable-place">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.947 9.179a1 1 0 0 0-.868-.676l-5.701-.453l-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107l-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4l4.536-4.082c.297-.268.406-.686.278-1.065"/></svg>
-                                    <p>Most Visited</p>
-                                </div>
-                                <p className="name-place">Malahide Castle</p>
-                            </div>
-                            <div className="btn-place">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="currentColor" d="M7 1L5.6 2.5L13 10l-7.4 7.5L7 19l9-9z"/></svg>
-                            </div>
+                    <p id="info-station">{info}</p>
+                    {placesToVisit && placesToVisit.length > 0 && (
+                        <div id="featurePlace">
+                            {placesToVisit.map((place, index) => {
+                                const isMostVisited = index === 0;
+                                return (
+                                    <div key={place.id || index} 
+                                        className="place"
+                                        style={{ '--bg-place': `url('/stations-content/${nextStation?.toLowerCase()}/${place.bg}')` }}
+                                    >
+                                        <div className="info-place">
+                                            <div className="lable-place">
+                                                {isMostVisited && (
+                                                    <>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                                            <path 
+                                                                fill="currentColor" 
+                                                                d="M21.947 9.179a1 1 0 0 0-.868-.676l-5.701-.453l-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107l-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4l4.536-4.082c.297-.268.406-.686.278-1.065"
+                                                            />
+                                                        </svg>
+                                                        <p>Most Visited</p>
+                                                    </>
+                                                )}
+                                            </div>
+                                            
+                                            <p className="name-place">{place.name}</p>
+                                        </div>
+
+                                        <div className="btn-place">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                                <path fill="currentColor" d="M7 1L5.6 2.5L13 10l-7.4 7.5L7 19l9-9z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                );
+                            })}
                         </div>
-                        <div className="place">
-                            <div className="info-place">
-                                <div className="lable-place">
-                                    
-                                </div>
-                                <p className="name-place">Malahide Castle</p>
-                            </div>
-                            <div className="btn-place">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="currentColor" d="M7 1L5.6 2.5L13 10l-7.4 7.5L7 19l9-9z"/></svg>
-                            </div>
-                        </div>
-                    </div>
+                    )}
                     <div className="cardSubtitle">
                         <h5>Don't forget stop in...</h5>
                     </div>
-                    <div id="otherPlaces">
-                        <div className="place">
-                            <p className="name-place">Malahide Castle</p>
-                            <div className="btn-place">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="currentColor" d="M7 1L5.6 2.5L13 10l-7.4 7.5L7 19l9-9z"/></svg>
-                            </div>
+                    {placesToEat && placesToEat.length > 0 && (
+                        <div id="otherPlaces">
+                            {placesToEat.map((place, index) => {
+                                return (
+                                    <div 
+                                        key={place.id || index} 
+                                        className="place"
+                                        style={{ '--bg-eat': `url('/stations-content/${nextStation?.toLowerCase()}/${place.bg}')` }}
+                                    >
+                                        <p className="name-place">{place.name}</p>
+                                        
+                                        <div className="btn-place">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                                <path fill="currentColor" d="M7 1L5.6 2.5L13 10l-7.4 7.5L7 19l9-9z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                );
+                            })}
                         </div>
-                        <div className="place">
-                            <p className="name-place">Malahide Castle</p>
-                            <div className="btn-place">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="currentColor" d="M7 1L5.6 2.5L13 10l-7.4 7.5L7 19l9-9z"/></svg>
-                            </div>
-                        </div>
-                        <div className="place">
-                            <p className="name-place">Malahide Castle</p>
-                            <div className="btn-place">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="currentColor" d="M7 1L5.6 2.5L13 10l-7.4 7.5L7 19l9-9z"/></svg>
-                            </div>
-                        </div>
-                    </div>
+                    )}
                 </div>
             </div>  
             {children}
@@ -139,6 +159,10 @@ function MainContent() {
     const actualStationName = useStore($varActualStation);
     const previousStation = useStore($varPreviousStation);
     const nextStation = useStore($varNextStation);
+    const nextStationData = STATIONS.find(s => s.stationName === nextStation);
+    const actualStationData = STATIONS.find(s => s.stationName === actualStationName);
+    const closestStationData = STATIONS.find(s => s.stationName === closestStation);
+
 
     const [isMounted, setIsMounted] = useState(false);
 
@@ -151,29 +175,26 @@ function MainContent() {
     }
     
     if (!actualStationName && !previousStation) {
-        return (<TravellingPage 
-                previousStation={previousStation} 
-                nextStation={nextStation} 
-            >
-                <Footer />
-            </TravellingPage>);/*<WelcomePage 
+        return <WelcomePage 
                     closestStation = {closestStation}
                     closestStationDist = {closestStationDist}
-                />*/;
+                    closestStationData={closestStationData}
+                />;
     }
 
     if (!actualStationName && previousStation) {
+        
         return (
             <TravellingPage 
-                previousStation={previousStation} 
                 nextStation={nextStation} 
-            />
+                nextStationData={nextStationData} 
+            >
+                <Footer />
+            </TravellingPage>
         );
     }
 
-    const stationData = STATIONS.find(s => s.stationName === actualStationName);
-
-    return <StationPage stationData={stationData} />;
+    return <StationPage actualStationData={actualStationData} />;
 }
 
 export default MainContent;

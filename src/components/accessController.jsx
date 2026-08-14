@@ -1,7 +1,7 @@
 import { useStore } from "@nanostores/react";
 
 import { $varAccessAllowed } from "../utils/store"
-import MainPage from "./mainPage";
+import MainPage from "../components/mainPage";
 import WelcomePage from "../components/welcomePage";
 
 export default function AccessController({children}) {
