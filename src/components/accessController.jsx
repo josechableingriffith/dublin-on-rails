@@ -1,21 +1,19 @@
 import { useStore } from "@nanostores/react";
 
 import { $varAccessAllowed } from "../utils/store"
-import MainPage from "../components/mainPage";
 import WelcomePage from "../components/welcomePage";
 
-export default function AccessController({children}) {
+export default function AccessController() {
+
     const isLocationAllowed = useStore($varAccessAllowed);
-    console.log(isLocationAllowed);
+    
+    console.log("location is " + isLocationAllowed);
 
     if (isLocationAllowed === false) {
         return <WelcomePage />
     }
 
     return (
-        <div>
-            {children}
-            <MainPage />
-        </div>
+        window.location.replace("/main-page")
     )
 }

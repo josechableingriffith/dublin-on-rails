@@ -9,12 +9,14 @@ import {    $varClosestStation,
 import { STATIONS } from "../data/stationsData";
 import  Footer  from "../components/footer";
 import StationAudio from "../components/audioStation"
+import SliderWelcomePage from "../components/slider";
+import StationMenu from "../components/stationPlaces";
 
 // --------- Welcome Page --------- //
 
 function WelcomePage({closestStation, closestStationDist, closestStationData}){
     
-    const { mapsLink } = closestStationData;
+    const { mapsLink = "#" } = closestStationData || {};
 
     return (
         <div id="welcomePage" className="contentBody">
@@ -23,14 +25,7 @@ function WelcomePage({closestStation, closestStationDist, closestStationData}){
                 <h2>Head to a station to get started</h2>
             </div>
             <div id="elements">
-                <div id="slider">
-                    <div id="info">
-                        <p id="placeName">Malahide Castle</p>
-                        <div id="label">
-                            <p>Malahide</p>
-                        </div>
-                    </div>
-                </div>
+                <SliderWelcomePage />
                 <div id="closestStation">
                     <p id="heading">Your closest station</p>
                     <div id="station">
@@ -40,7 +35,7 @@ function WelcomePage({closestStation, closestStationDist, closestStationData}){
                             <p id="distance">{closestStationDist}</p>
                         </div>
                         <div id="btnStation">
-                            <a href={mapsLink} target="_blank">Google Maps</a>
+                            <a href={mapsLink} target="_blank" rel="noopener noreferrer">Google Maps</a>
                         </div>
                     </div>
                 </div>
@@ -51,10 +46,32 @@ function WelcomePage({closestStation, closestStationDist, closestStationData}){
 
 // --------- Stationg Page --------- //
 
-function StationPage({stationData}){
+function StationPage({actualStationData, children}){
+
+    if (!actualStationData) return null;
+
+    const { stationName, bg } = actualStationData;
+
     return (
         <div id="stationPage" className="contentBody">
-            s
+            <div id="full-part"
+                style={{ '--bg-station': `url('/stations-content/${stationName?.toLowerCase()}/${bg}')` }}
+            >
+                <div id="station-title">
+                    <h2>You have arrive to</h2>
+                    <h1>{stationName ? stationName :"a DART station"}</h1>
+                </div>
+                <div id="card-title">   
+                    <h3>Explore {stationName ? stationName :"the next station"}</h3>
+                    <a 
+                        href={`/stations/${stationName?.toLowerCase()}`} 
+                        className="btn-explore"
+                    >
+                        <button>Keep exploring</button> 
+                    </a>
+                </div>
+            </div>
+            {children}
         </div>
     );
 }
@@ -63,7 +80,9 @@ function StationPage({stationData}){
 
 function TravellingPage({nextStation, nextStationData, children}){
 
-    const { stationName, info, placesToVisit, placesToEat, bg } = nextStationData;
+    if (!nextStationData) return null;
+
+    const { info, placesToVisit, placesToEat, bg } = nextStationData;
 
     return (
         <div id="travellingPage" className="contentBody">
@@ -79,74 +98,10 @@ function TravellingPage({nextStation, nextStationData, children}){
                 </div>
                 <div id="card-title">   
                     <h3>Explore {nextStation ? nextStation :"the next station"}</h3>
-                    <button>See more</button>
                 </div>
             </div>
             <div id="bottom-part">
-                <div id="station-menu">
-                    <p id="info-station">{info}</p>
-                    {placesToVisit && placesToVisit.length > 0 && (
-                        <div id="featurePlace">
-                            {placesToVisit.map((place, index) => {
-                                const isMostVisited = index === 0;
-                                return (
-                                    <div key={place.id || index} 
-                                        className="place"
-                                        style={{ '--bg-place': `url('/stations-content/${nextStation?.toLowerCase()}/${place.bg}')` }}
-                                    >
-                                        <div className="info-place">
-                                            <div className="lable-place">
-                                                {isMostVisited && (
-                                                    <>
-                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                                            <path 
-                                                                fill="currentColor" 
-                                                                d="M21.947 9.179a1 1 0 0 0-.868-.676l-5.701-.453l-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107l-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4l4.536-4.082c.297-.268.406-.686.278-1.065"
-                                                            />
-                                                        </svg>
-                                                        <p>Most Visited</p>
-                                                    </>
-                                                )}
-                                            </div>
-                                            
-                                            <p className="name-place">{place.name}</p>
-                                        </div>
-
-                                        <div className="btn-place">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                                <path fill="currentColor" d="M7 1L5.6 2.5L13 10l-7.4 7.5L7 19l9-9z"/>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    )}
-                    <div className="cardSubtitle">
-                        <h5>Don't forget stop in...</h5>
-                    </div>
-                    {placesToEat && placesToEat.length > 0 && (
-                        <div id="otherPlaces">
-                            {placesToEat.map((place, index) => {
-                                return (
-                                    <div 
-                                        key={place.id || index} 
-                                        className="place"
-                                        style={{ '--bg-eat': `url('/stations-content/${nextStation?.toLowerCase()}/${place.bg}')` }}
-                                    >
-                                        <p className="name-place">{place.name}</p>
-                                        
-                                        <div className="btn-place">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                                <path fill="currentColor" d="M7 1L5.6 2.5L13 10l-7.4 7.5L7 19l9-9z"/>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    )}
-                </div>
+                <StationMenu info={info} placesToVisit={placesToVisit} placesToEat={placesToEat} station={nextStation} />
             </div>  
             {children}
         </div>
@@ -159,10 +114,10 @@ function MainContent() {
     const actualStationName = useStore($varActualStation);
     const previousStation = useStore($varPreviousStation);
     const nextStation = useStore($varNextStation);
+
     const nextStationData = STATIONS.find(s => s.stationName === nextStation);
     const actualStationData = STATIONS.find(s => s.stationName === actualStationName);
     const closestStationData = STATIONS.find(s => s.stationName === closestStation);
-
 
     const [isMounted, setIsMounted] = useState(false);
 
@@ -194,7 +149,11 @@ function MainContent() {
         );
     }
 
-    return <StationPage actualStationData={actualStationData} />;
+    return (
+        <StationPage actualStationData={actualStationData} >
+            <Footer />
+        </StationPage>
+    );
 }
 
 export default MainContent;
