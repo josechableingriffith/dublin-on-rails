@@ -1,13 +1,13 @@
 ---
 import Layout from "../layouts/layout.astro";
 
-import Header from "../components/header.astro";
+import Header from "../components/header";
 import TrackingLocationUser from "../components/locationTracking";
 import MainContent from "../components/mainPage";
 ---
 
 <Layout>
 	<TrackingLocationUser client:only="react" />		
-    <Header />
+    <Header client:only="react"/>
     <MainContent client:only="react"/>
 </Layout>

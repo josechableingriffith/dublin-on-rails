@@ -195,6 +195,52 @@ footer {
             color: black;
         }
     }
+
+    #linear-route {
+        height: 9svh;
+        width: 100%;
+
+        #line {
+            position: absolute;
+            top: 3svh;
+            width: 100%;
+            height: 0.3svh;
+            z-index: 1;
+            background-color: rgb(var(--softColor));
+        }
+
+        #stations {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 2;
+
+            #stationItem {
+                width: 30%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                cursor: pointer;
+                gap: 0.5rem;
+
+                #circle {
+                    width: 3svw;
+                    height: 3svw;
+                    border-radius: 2rem;
+                    border: solid 0.2rem #224A19;
+                    transition: all 0.3s ease;
+                }
+
+                #station-name {
+                    font-size: small;
+                    overflow-wrap: break-word;
+                }
+            }
+        }
+    }
 }
 
 /* ----- ROUTE ----- */
@@ -549,6 +595,7 @@ footer {
                             width: 50%;
                             text-overflow: ellipsis;
                             overflow: hidden;
+                            white-space: wrap;
                         }
 
                         #label {
@@ -1361,6 +1408,25 @@ footer {
             }
         }
 
+        .btn {
+            button {
+                width: 100%;
+                height: 7svh;
+                border-radius: 3rem;
+                background-color: rgb(var(--mainColor));
+                color: white;
+                font-size: large;
+                display: flex;
+                align-items: center;
+                justify-content: space-evenly;
+                border: none;
+
+                svg {
+                    height: 60%;
+                }
+            }
+        }
+
         #station-menu {
             padding-inline: 3.5svh;
             display: flex;
@@ -1368,7 +1434,7 @@ footer {
             gap: 3.5svh;
 
             #info-station {
-                text-align: justify;
+                text-align: left;
                 font-size: large;
                 margin: 0;
             }
@@ -1671,25 +1737,6 @@ footer {
                 flex-direction: column;
                 gap: 3.5svh;
 
-                .btn {
-                    button {
-                        width: 100%;
-                        height: 7svh;
-                        border-radius: 3rem;
-                        background-color: rgb(var(--mainColor));
-                        color: white;
-                        font-size: large;
-                        display: flex;
-                        align-items: center;
-                        justify-content: space-evenly;
-                        border: none;
-
-                        svg {
-                            height: 60%;
-                        }
-                    }
-                }
-
                 .gallery {
                     max-width: 100svw;
                     overflow-x: scroll;
@@ -1728,7 +1775,7 @@ footer {
             }
             
             .title {
-                padding-bottom: 1.5svh;
+                padding-bottom: 2.5svh;
                 h3 {
                     margin: 0;
                 }
@@ -1736,7 +1783,7 @@ footer {
 
             .image {
                 width: 100%;
-                height: 30svh;  
+                height: auto;  
                 overflow: hidden;
                 border-radius: 1rem;
                 display: flex;

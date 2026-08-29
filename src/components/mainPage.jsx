@@ -4,13 +4,16 @@ import {    $varClosestStation,
             $varClosestStationDist, 
             $varActualStation, 
             $varNextStation, 
-            $varPreviousStation 
+            $varPreviousStation,
+            $currentLang, 
         } from '../utils/store';
 import { STATIONS } from "../data/stationsData";
 import  Footer  from "../components/footer";
 import StationAudio from "../components/audioStation"
 import SliderWelcomePage from "../components/slider";
 import StationMenu from "../components/stationPlaces";
+import { UI_TRANSLATIONS } from "../utils/traslation";
+
 
 // --------- Welcome Page --------- //
 
@@ -18,16 +21,19 @@ function WelcomePage({closestStation, closestStationDist, closestStationData}){
     
     const { mapsLink = "#" } = closestStationData || {};
 
+    const lang = useStore($currentLang) || "en";
+    const traslation = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
+
     return (
         <div id="welcomePage" className="contentBody">
             <div id="title">
-                <h1>Welcome!</h1>
-                <h2>Head to a station to get started</h2>
+                <h1>{traslation.welcome}</h1>
+                <h2>{traslation.subWelcome}</h2>
             </div>
             <div id="elements">
                 <SliderWelcomePage />
                 <div id="closestStation">
-                    <p id="heading">Your closest station</p>
+                    <p id="heading">{traslation.closest}</p>
                     <div id="station">
                         <div id="infoStation">
                             <p id="nameStation">{closestStation}</p>
@@ -52,22 +58,25 @@ function StationPage({actualStationData, children}){
 
     const { stationName, bg } = actualStationData;
 
+    const lang = useStore($currentLang) || "en";
+    const traslation = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
+
     return (
         <div id="stationPage" className="contentBody">
             <div id="full-part"
                 style={{ '--bg-station': `url('/stations-content/${stationName?.toLowerCase()}/${bg}')` }}
             >
                 <div id="station-title">
-                    <h2>You have arrive to</h2>
+                    <h2>{traslation.arriveTo}</h2>
                     <h1>{stationName ? stationName :"a DART station"}</h1>
                 </div>
                 <div id="card-title">   
-                    <h3>Explore {stationName ? stationName :"the next station"}</h3>
+                    <h3>{traslation.explore} {stationName ? stationName :"the next station"}</h3>
                     <a 
                         href={`/stations/${stationName?.toLowerCase()}`} 
                         className="btn-explore"
                     >
-                        <button>Keep exploring</button> 
+                        <button>{traslation.btnExploring}</button> 
                     </a>
                 </div>
             </div>
@@ -82,7 +91,10 @@ function TravellingPage({nextStation, nextStationData, children}){
 
     if (!nextStationData) return null;
 
-    const { info, placesToVisit, placesToEat, bg } = nextStationData;
+    const { info, placesToVisit, placesToEat, bg, audioName } = nextStationData;
+
+    const lang = useStore($currentLang) || "en";
+    const traslation = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
 
     return (
         <div id="travellingPage" className="contentBody">
@@ -90,18 +102,18 @@ function TravellingPage({nextStation, nextStationData, children}){
                 style={{ '--bg-station': `url('/stations-content/${nextStation?.toLowerCase()}/${bg}')` }}
             >
                 <div id="station-title">
-                    <h2>On your way to</h2>
+                    <h2>{traslation.onWayTo}</h2>
                     <h1>{nextStation ? nextStation :"the next station"}</h1>
                 </div>
                 <div id="station-audio">
-                    <StationAudio audioSrc={`/stations-content/${nextStation?.toLowerCase()}/${nextStation?.toLowerCase()}-audio.mp3`}/>
+                    <StationAudio audioSrc={`/stations-content/${nextStation?.toLowerCase()}/${nextStation?.toLowerCase()}-audio-${lang}.mp3`}  audioName={audioName} />
                 </div>
                 <div id="card-title">   
-                    <h3>Explore {nextStation ? nextStation :"the next station"}</h3>
+                    <h3>{traslation.explore} {nextStation ? nextStation :"the next station"}</h3>
                 </div>
             </div>
             <div id="bottom-part">
-                <StationMenu info={info} placesToVisit={placesToVisit} placesToEat={placesToEat} station={nextStation} />
+                <StationMenu info={info} placesToVisit={placesToVisit} placesToEat={placesToEat} station={nextStation}/>
             </div>  
             {children}
         </div>

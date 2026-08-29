@@ -1,8 +1,16 @@
 import { useState } from "react";
+import { useStore } from "@nanostores/react";
+import { $currentLang } from "../utils/store"
 import  RouteMap  from "../components/routeMap"
+import { UI_TRANSLATIONS } from "../utils/traslation";
+import { LinearRoute } from "../components/footerRoute";
+
 
 function Footer() {
-    // 🟢 Estado para controlar si el modal está visible o no
+    
+    const lang = useStore($currentLang)
+    const traslation = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
+
     const [isOpen, setIsOpen] = useState(false);
 
     const openModal = () => setIsOpen(true);
@@ -23,15 +31,13 @@ function Footer() {
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                         <path fill="currentColor" d="M10 20a10 10 0 1 1 0-20a10 10 0 0 1 0 20M7.88 7.88l-3.54 7.78l7.78-3.54l3.54-7.78zM10 11a1 1 0 1 1 0-2a1 1 0 0 1 0 2"/>
                     </svg>
-                        Explore the route
+                        {traslation.exploreRoute}
                 </button>
                 <div id="route">
-                    <h3>Waiting for a station...</h3>
+                    <LinearRoute client:only="react" />
                 </div>
             </footer>
 
-            {/* --------- MODAL --------- */}
-            {/* Aplicamos la clase 'show' condicionalmente según el estado */}
             <div 
                 id="myModal" 
                 className={`modal ${isOpen ? "show" : ""}`.trim()}
@@ -45,16 +51,16 @@ function Footer() {
                             </svg>
                         </div>
                         <div id="title">
-                            <h1>Explore the route</h1>
+                            <h1>{traslation.exploreRoute}</h1>
                         </div>
                         <div className="subtitle">
-                            <h2>Northbound</h2>
+                            <h2>{traslation.north}</h2>
                         </div>
                     </div>
                     <div id="modal-bottom-part">
                         <RouteMap />
                         <div className="subtitle">
-                            <h2>Southbound</h2>
+                            <h2>{traslation.south}</h2>
                         </div>
                     </div>
                 </div>

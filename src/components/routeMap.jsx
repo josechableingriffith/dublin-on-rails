@@ -1,12 +1,17 @@
 import { useStore } from "@nanostores/react";
 import { $varActualStation, $varUserCoords } from '../utils/store';
 import { STATIONS } from "../data/stationsData";
-import { getDistanceBetween } from "../utils/locationSystem"; // Tu función Haversine en km
+import { getDistanceBetween } from "../utils/locationSystem"; 
+import { $currentLang } from "../utils/store"
+import { UI_TRANSLATIONS } from "../utils/traslation";  
 
 function RouteMap() {
 
+    const lang = useStore($currentLang)
+    const traslation = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
+
     const currentStation = useStore($varActualStation);
-    const userCoords = useStore($varUserCoords); // 📍 GPS en tiempo real
+    const userCoords = useStore($varUserCoords);
 
     const customOrderIDs = [12, 9, 11, 8, 10, 7, 6, 5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19];
     const MALAHIDE_BRANCH = [12, 11, 10];
@@ -73,11 +78,9 @@ function RouteMap() {
         return totalMinutes;
     };
 
-    // 🟢 FUNCIÓN HELPER PARA CONSEGUIR LA DISTANCIA CUANDO NO HAY ESTACIÓN ACTIVA
     const getFormattedDistance = (station) => {
         if (!userCoords || !station.latitude || !station.longitude) return "";
 
-        // Tu función devuelve la distancia en Kilómetros (ej. 0.45 o 5.2)
         const km = getDistanceBetween(
             userCoords.latitude,
             userCoords.longitude,
@@ -89,29 +92,23 @@ function RouteMap() {
 
         const meters = Math.round(km * 1000);
 
-        // Si es menos de 1000 metros, lo mostramos en metros (ej. 450 m)
         if (meters < 1000) {
             return `${meters} m`;
         }
 
-        // Si es igual o mayor a 1 km, lo mostramos en km con 1 decimal (ej. 3.2 km)
         return `${km.toFixed(1)} km`;
     };
 
-    // 🟢 RENDERIZADO DEL TEXTO DE ESTADO
     const renderStatusText = (station, isCurrent) => {
-        // 1. Si el usuario está físicamente en esta estación
         if (isCurrent) {
-            return "You are here";
+            return (traslation.here);
         }
 
-        // 2. Si hay una estación actual detectada, mostramos los minutos acumulados
         if (currentStation) {
             const minutes = getTravelTimeFromCurrent(station.stationName);
             return minutes !== null ? `${minutes} min` : "";
         }
 
-        // 3. FALLBACK: Si NO hay estación actual detectada (ej. caminando por la ciudad), mostramos distancia física
         return getFormattedDistance(station);
     };
 

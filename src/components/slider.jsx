@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { STATIONS } from "../data/stationsData";
 import { Blossom } from "@blossom-carousel/core";
+import { useStore } from "@nanostores/react";
+import { $currentLang } from "../utils/store"
+import { getLangText } from "../utils/traslation";
 
 function getPlaces() {
-    
+
     const stationPlaces = useMemo(() => {
 
         const allPlaces = STATIONS.flatMap((station) => {
@@ -32,6 +35,8 @@ function SliderWelcomePage() {
     const carouselRef = useRef(null);
     const blossomRef = useRef(null);
     const [activeIndex, setActiveIndex] = useState(0);
+
+    const lang = useStore($currentLang)
 
     useEffect(() => {
         const element = carouselRef.current;
@@ -75,7 +80,7 @@ function SliderWelcomePage() {
                             style={{ '--bg-place': `url('${bgUrl}')` }}
                         >
                             <div id="info">
-                                <p id="placeName">{place.name}</p>
+                                <p id="placeName">{getLangText(place.name, lang)}</p>
                                 <div id="label">
                                     <p>{place.station}</p>
                                 </div>

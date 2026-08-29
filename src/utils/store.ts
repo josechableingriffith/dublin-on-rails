@@ -10,3 +10,5 @@ export const $varPreviousStation = atom(null);
 export const $varNextStation = atom(null);
 
 export const $varAccessAllowed = atom(false);
+
+export const $currentLang = atom("es");
