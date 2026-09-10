@@ -42,6 +42,7 @@ export interface TrainStation {
     placesToVisit: PlaceToVisit[] | null;
     placesToEat: PlaceToEat[] | null;
     bg: string;
+    video?: string;
     audioName: MultiLangString;
     county: string;
 }
@@ -189,6 +190,7 @@ export const STATIONS: TrainStation[] = [
                     en: "A beautiful sandy beach with an important place in aviation history. It was used as a runway for famous transatlantic flights in the 1930s, including Jim Mollison's first solo east-to-west flight across the Atlantic in 1932. Look out for the Eccentric Orbit sculpture along the seafront, which remembers these historic flights.",
                     es: "Hermosa playa de arena con un lugar destacado en la historia de la aviación. Sirvió de pista para famosos vuelos transatlánticos en los años 30, incluido el primer vuelo en solitario de este a oeste cruzando el Atlántico por Jim Mollison en 1932. En el paseo marítimo se encuentra la escultura 'Eccentric Orbit', que conmemora estas hazañas."
                 },
+                mapsLink: "https://maps.app.goo.gl/EmCoJERjHkSaPvKBA",
                 bg: "place-1.jpg"
             },
             {
@@ -201,6 +203,7 @@ export const STATIONS: TrainStation[] = [
                     en: "A scenic coastal golf course designed by Bernhard Langer and Stan Eby, located on the historic grounds of the former Jameson family estate.",
                     es: "Un panorámico campo de golf costero diseñado por Bernhard Langer y Stan Eby, ubicado en los terrenos históricos de la antigua finca de la familia Jameson."
                 },
+                mapsLink: "https://maps.app.goo.gl/sd87ucEBJGGGeenZ9",
                 bg: "place-2.jpg"
             }
         ],
@@ -234,6 +237,7 @@ export const STATIONS: TrainStation[] = [
                     en: "Ireland's first fully sustainable public park, featuring wetlands, native plants and renewable energy systems. A peaceful green space for walking, cycling and outdoor activities.",
                     es: "El primer parque público totalmente sostenible de Irlanda, con humedales, plantas autóctonas y sistemas de energía renovable. Un tranquilo espacio verde para caminar, andar en bicicleta y realizar actividades al aire libre."
                 },
+                mapsLink: "https://maps.app.goo.gl/W8oNgnuU7kJR7Bw9A",
                 bg: "place-1.jpg"
             }
         ],
@@ -296,7 +300,7 @@ export const STATIONS: TrainStation[] = [
                     en: "Howth Cliff Walk",
                     es: "Sendero de los Acantilados de Howth"
                 },
-                mapsLink: "",
+                mapsLink: "https://maps.app.goo.gl/dZTRwTjJYJ8ASwe49",
                 description: {
                     en: "The Howth Cliff Walk is one of Dublin's most spectacular coastal trails. Starting near Howth Harbour, the route follows dramatic sea cliffs with breathtaking views of Ireland's Eye, Lambay Island, Dublin Bay and the iconic Baily Lighthouse. The most popular loop is approximately 7.8 km and takes around two hours to complete.",
                     es: "El Howth Cliff Walk es uno de los senderos costeros más espectaculares de Dublín. Comenzando cerca del puerto, bordea imponentes acantilados con vistas asombrosas a Ireland's Eye, Lambay Island, la bahía de Dublín y el emblemático faro de Baily. La ruta circular clásica es de unos 7,8 km y se completa en unas dos horas."
@@ -382,7 +386,7 @@ export const STATIONS: TrainStation[] = [
                     en: "A local favourite serving fresh seafood and Mediterranean-style tapas, perfect for sharing after a day by the sea.",
                     es: "Un favorito local de mariscos frescos y tapas de estilo mediterráneo, ideal para compartir tras un día frente al mar."
                 },
-                mapsLink: "https://maps.app.goo.gl/p7U91g5q7F5K7wGH7",
+                mapsLink: "https://maps.app.goo.gl/vtpqVGsSfxBdtLh89",
                 bg: "eat-3.jpg"
             }
         ],
@@ -415,6 +419,7 @@ export const STATIONS: TrainStation[] = [
                     en: "A peaceful sandy beach with beautiful views of Ireland's Eye, Lambay Island and Howth. A great place for a relaxing walk by the sea",
                     es: "Una tranquila playa de arena con vistas a Ireland's Eye, Lambay Island y Howth. Excelente lugar para un paseo relajante junto al mar."
                 },
+                mapsLink: "https://maps.app.goo.gl/Ro2pTKSJzKPFUy8v9",
                 bg: "place-1.jpg"
             },
             {
@@ -427,6 +432,7 @@ export const STATIONS: TrainStation[] = [
                     en: "A historic cemetery with the ruins of St Fintan's Church, dating back to medieval times. It is also the resting place of several important Irish figures.",
                     es: "Cementerio histórico con las ruinas de la iglesia medieval de San Fintán y lugar de descanso de importantes figuras nacionales irlandesas."
                 },
+                mapsLink: "https://maps.app.goo.gl/U943XfRoNhToMKio8",
                 bg: "place-2.jpg"
             }
         ],
@@ -460,6 +466,7 @@ export const STATIONS: TrainStation[] = [
                     en: "A peaceful coastal path for walking and cycling, with beautiful views towards Howth Head and Ireland's Eye.",
                     es: "Un sendero costero para caminar y andar en bicicleta, con vistas despejadas hacia el cabo de Howth e Ireland's Eye."
                 },
+                mapsLink: "https://maps.app.goo.gl/e5RdxTkGEpwhVxH7A",
                 bg: "place-1.jpg"
             }
         ],
@@ -484,7 +491,7 @@ export const STATIONS: TrainStation[] = [
         },
         placesToVisit: [],
         placesToEat: [],
-        bg: "bg-howth-junction.jpg",
+        bg: "bg-howth junction & donaghmede.jpg",
         audioName: {
             en: "The Route Divides",
             es: "La ruta se bifurca",
@@ -513,6 +520,7 @@ export const STATIONS: TrainStation[] = [
                     en: "The ruins of a medieval church dating from the 12th or early 13th century, built on a site traditionally linked to Saint Berach. Also known as Kilbarrack Church, it has a long connection with Dublin Bay's maritime history.",
                     es: "Ruinas de una iglesia medieval de los siglos XII-XIII, vinculada tradicionalmente a San Berach. Conocida también como iglesia de Kilbarrack, tuvo un papel relevante en la historia marítima de la bahía de Dublín como iglesia de marineros."
                 },
+                mapsLink: "https://maps.app.goo.gl/YBGREjCoj5VYuBrj6",
                 bg: "place-1.jpg"
             }
         ],
@@ -546,6 +554,7 @@ export const STATIONS: TrainStation[] = [
                     en: "Once part of the historic estate of the Guinness family, this large park is known for its beautiful gardens, woodland walks and historic features. The stone shelter over St Anne’s Well can still be seen today.",
                     es: "Antigua finca histórica de la familia Guinness, este gran parque destaca por sus jardines, paseos boscosos y elementos patrimoniales como el templete de piedra sobre el pozo sagrado de Santa Ana."
                 },
+                mapsLink: "https://maps.app.goo.gl/ujLba26WDz5Ktr7X9",
                 bg: "place-1.jpg"
             },
             {
@@ -559,6 +568,7 @@ export const STATIONS: TrainStation[] = [
                     es: "Ruinas eclesiásticas en el centro de Raheny, ligadas a los primeros siglos cristianos y a la historia religiosa local."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/U1xbyAyKwFqoviwJA",
                 bg: "place-2.jpg"
             }
         ],
@@ -573,8 +583,8 @@ export const STATIONS: TrainStation[] = [
     {
         stationName: "Harmonstown",
         stationID: 3,
-        latitude: 53.37867566887719,
-        longitude: -6.191306400020809,
+        latitude: 53.378355940709476,
+        longitude: -6.192404448107464,
         travelTimeMinutes: 2,
         mapsLink: "https://maps.app.goo.gl/4qh7m14DTa3S8MsE7",
         info: {
@@ -592,6 +602,7 @@ export const STATIONS: TrainStation[] = [
                     en: "Once part of the historic estate of the Guinness family, this large park is known for its beautiful gardens, woodland walks and historic features. The stone shelter over St Anne’s Well can still be seen today.",
                     es: "Antigua finca histórica de la familia Guinness, este gran parque destaca por sus jardines, paseos boscosos y elementos patrimoniales como el templete de piedra sobre el pozo sagrado de Santa Ana."
                 },
+                mapsLink: "https://maps.app.goo.gl/c9hHKJ2VcuBaoZ9Y9",
                 bg: "place-1.jpg"
             }
         ],
@@ -625,6 +636,7 @@ export const STATIONS: TrainStation[] = [
                     en: "A historic neighbourhood built in the 1920s to provide homes for Irish First World War veterans and their families. Designed as a garden village, the area combines traditional houses, large gardens and green spaces. Look out for the historic Legion Hall in Abbeyfield, built in 1932 as an important meeting place for the local community.",
                     es: "Barrio histórico construido en los años 20 para albergar a los veteranos irlandeses de la Primera Guerra Mundial y sus familias bajo el concepto de ciudad jardín. Destaca el Legion Hall en Abbeyfield, construido en 1932 como salón comunitario."
                 },
+                mapsLink: "https://maps.app.goo.gl/HE8AULiSmF4zaaFq5",
                 bg: "place-1.jpg"
             }
         ],
@@ -659,6 +671,7 @@ export const STATIONS: TrainStation[] = [
                     es: "Castillo histórico con orígenes en el siglo XII, reconstruido en el siglo XIX y habilitado hoy como hotel. Se pueden recorrer sus salones históricos, acudir a sus restaurantes o solicitar en recepción el mapa de su ruta artística sin pagar entrada general."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/iS8R7F3oFZYUseap7",
                 bg: "place-1.jpg"
             },
             {
@@ -672,11 +685,12 @@ export const STATIONS: TrainStation[] = [
                     es: "Gran parque urbano creado sobre terrenos ganados al mar a principios del siglo XX. Ofrece zonas verdes abiertas, senderos peatonales e instalaciones deportivas."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/8qZqYxh7NzuoAMbf6",
                 bg: "place-2.jpg"
             }
         ],
         placesToEat: [],
-        bg: "bg-clontarf.jpg",
+        bg: "bg-clontarf road.jpg",
         audioName: {
             en: "Rails Across Decades",
             es: "Rails a lo largo de las décadas",
@@ -726,7 +740,7 @@ export const STATIONS: TrainStation[] = [
                 bg: "place-1.jpg"
             },
             {
-                important: true,
+                important: false,
                 name: {
                     en: "The CHQ Building",
                     es: "Edificio CHQ"
@@ -787,7 +801,7 @@ export const STATIONS: TrainStation[] = [
                 bg: "eat-3.jpg"
             }
         ],
-        bg: "bg-connolly.jpg",
+        bg: "bg-dublin connolly.jpg",
         audioName: {
             en: "Historic Gateway to Dublin",
             es: "Puerta histórica de Dublín",
@@ -806,35 +820,6 @@ export const STATIONS: TrainStation[] = [
             es: "Inaugurada el 1 de mayo de 1891, es una estación pasante elevada en viaductos que se construyó para unir las líneas del sur con Connolly y agilizar el correo postal transatlántico. Está proyectada su integración en una torre de 22 plantas y la conexión con el futuro trazado subterráneo de MetroLink."
         },
         placesToVisit: [
-            {
-                important: true,
-                name: {
-                    en: "Loopline Bridge",
-                    es: "Puente Loopline"
-                },
-                mapsLink: "https://maps.app.goo.gl/amDJb5ZF44kz5CDh6",
-                description: {
-                    en: "Designed by the engineer John Chaloner Smith for the Dublin, Wicklow and Wexford Railway, this metal bridge with crossed truss girders spanning the River Liffey sparked huge public controversy from the moment it was proposed in the 1880s, as it permanently obstructed the view of the neoclassical masterpiece that is the Custom House.",
-                    es: "Diseñado por John Chaloner Smith para cruzar el río Liffey, este puente metálico de celosía desató una enorme controversia en la década de 1880 al bloquear permanentemente la perspectiva del edificio neoclásico de Custom House."
-                },
-                distance: "650 m",
-                walkingTime: "9 min",
-                isFree: true,
-                photoSpots: [
-                    {
-                        name: {
-                            en: "River Liffey View",
-                            es: "Vista del río Liffey"
-                        },
-                        description: {
-                            en: "Capture the Loopline Bridge crossing the River Liffey, with the historic Custom House and its dome in the background.",
-                            es: "Captura el puente Loopline cruzando el río Liffey, con la cúpula de la histórica Custom House al fondo."
-                        },
-                        photoSpot: "spot-1.jpg"
-                    }
-                ],
-                bg: "place-1.jpg"
-            },
             {
                 important: true,
                 name: {
@@ -863,8 +848,37 @@ export const STATIONS: TrainStation[] = [
                         photoSpot: "spot-2.jpg"
                     }
                 ],
+                bg: "place-1.jpg"
+            },
+            {
+                important: false,
+                name: {
+                    en: "Loopline Bridge",
+                    es: "Puente Loopline"
+                },
+                mapsLink: "https://maps.app.goo.gl/amDJb5ZF44kz5CDh6",
+                description: {
+                    en: "Designed by the engineer John Chaloner Smith for the Dublin, Wicklow and Wexford Railway, this metal bridge with crossed truss girders spanning the River Liffey sparked huge public controversy from the moment it was proposed in the 1880s, as it permanently obstructed the view of the neoclassical masterpiece that is the Custom House.",
+                    es: "Diseñado por John Chaloner Smith para cruzar el río Liffey, este puente metálico de celosía desató una enorme controversia en la década de 1880 al bloquear permanentemente la perspectiva del edificio neoclásico de Custom House."
+                },
+                distance: "650 m",
+                walkingTime: "9 min",
+                isFree: true,
+                photoSpots: [
+                    {
+                        name: {
+                            en: "River Liffey View",
+                            es: "Vista del río Liffey"
+                        },
+                        description: {
+                            en: "Capture the Loopline Bridge crossing the River Liffey, with the historic Custom House and its dome in the background.",
+                            es: "Captura el puente Loopline cruzando el río Liffey, con la cúpula de la histórica Custom House al fondo."
+                        },
+                        photoSpot: "spot-1.jpg"
+                    }
+                ],
                 bg: "place-2.jpg"
-            }
+            },
         ],
         placesToEat: [
             {
@@ -884,7 +898,7 @@ export const STATIONS: TrainStation[] = [
                     en: "A popular brunch spot beside Tara Street Station, known for pancakes, breakfast dishes and healthy options. A great choice for breakfast or brunch in the city centre.",
                     es: "Muy concurrido para brunch al lado de la estación, famoso por sus tortitas, tazones saludables y desayunos en el centro."
                 },
-                mapsLink: "https://maps.app.goo.gl/YaUXUnnsLZx9wmtH9",
+                mapsLink: "https://maps.app.goo.gl/b8S15wJ8V4GSfXoj7",
                 bg: "eat-2.jpg"
             },
             {
@@ -894,11 +908,11 @@ export const STATIONS: TrainStation[] = [
                     en: "A small and cosy restaurant near Tara Street Station, serving modern Irish food made with local ingredients. A great choice for experiencing contemporary Irish cuisine.",
                     es: "Restaurante íntimo que sirve cocina irlandesa contemporánea con productos de temporada locales."
                 },
-                mapsLink: "https://maps.app.goo.gl/u9ZBDWxyNsUcEBux8",
+                mapsLink: "https://maps.app.goo.gl/27RJcHXST6XrG2Bq8",
                 bg: "eat-3.jpg"
             }
         ],
-        bg: "bg-tara.jpg",
+        bg: "bg-tara street.jpg",
         audioName: {
             en: "Viaducts & Loopline Bridge",
             es: "Viaductos y puente de la línea circular",
@@ -923,7 +937,7 @@ export const STATIONS: TrainStation[] = [
                     en: "Trinity College Dublin",
                     es: "Trinity College Dublín"
                 },
-                mapsLink: "https://maps.app.goo.gl/2j4e3yW8j7Z2bL1A6",
+                mapsLink: "https://maps.app.goo.gl/Zn7QtHU1KqV3NUb88",
                 description: {
                     en: "Founded in 1592, Trinity College Dublin is Ireland's oldest university and one of the city's most historic landmarks. Its campus is home to the famous Book of Kells and the Old Library, including the impressive Long Room.",
                     es: "Fundada en 1592, es la universidad más antigua de Irlanda y uno de los mayores emblemas de la ciudad. Su campus alberga el célebre Libro de Kells y la Antigua Biblioteca con la imponente sala Long Room."
@@ -957,7 +971,7 @@ export const STATIONS: TrainStation[] = [
                     en: "National Gallery of Ireland",
                     es: "Galería Nacional de Irlanda"
                 },
-                mapsLink: "https://maps.app.goo.gl/qD9vX6B2q2G5ZqA97",
+                mapsLink: "https://maps.app.goo.gl/3aSHq8cbsXqMPNVW8",
                 description: {
                     en: "Opened in 1864, the National Gallery of Ireland is home to an important collection of Irish and European art. Visitors can discover works by artists such as Caravaggio, Vermeer, Monet and Jack B. Yeats.",
                     es: "Abierta en 1864, resguarda la colección más valiosa de arte irlandés y europeo del país, con obras maestras de Caravaggio, Vermeer, Monet y Jack B. Yeats."
@@ -968,6 +982,8 @@ export const STATIONS: TrainStation[] = [
                 },
                 isFree: true,
                 ticketLink: "https://www.nationalgallery.ie/visit-us/opening-hours",
+                walkingTime: "5 min",
+                distance: "350 m",
                 bg: "place-2.jpg"
             },
             {
@@ -976,7 +992,7 @@ export const STATIONS: TrainStation[] = [
                     en: "Merrion Square",
                     es: "Plaza Merrion"
                 },
-                mapsLink: "https://maps.app.goo.gl/9ZpZJzW3k2G4kLA97",
+                mapsLink: "https://maps.app.goo.gl/564pqzabJPtZaTL28",
                 description: {
                     en: "One of Dublin's best-preserved Georgian squares, surrounded by colourful Georgian houses and historic buildings. The central park offers a peaceful green space and is home to the famous Oscar Wilde Memorial.",
                     es: "Una de las plazas georgianas mejor conservadas de Dublín, rodeada de residencias con puertas de colores. Su parque central acoge la singular escultura en memoria de Oscar Wilde."
@@ -986,6 +1002,8 @@ export const STATIONS: TrainStation[] = [
                     es: "Oscar Wilde creció en el número 1 de Merrion Square, justo enfrente del parque donde hoy se encuentra su monumento."
                 },
                 isFree: true,
+                walkingTime: "8 min",
+                distance: "550 m",
                 photoSpots: [
                     {
                         name: {
@@ -1010,7 +1028,7 @@ export const STATIONS: TrainStation[] = [
                     en: "A popular artisan bakery on Pearse Street, famous for its sourdough bread, fresh pastries and brunch dishes. A great stop for breakfast or a sweet treat.",
                     es: "Panadería artesanal de referencia en Pearse Street, famosa por su masa madre, bollería recién horneada y platos de brunch."
                 },
-                mapsLink: "https://maps.app.goo.gl/3s5zhq1GJvXzn7A09",
+                mapsLink: "https://maps.app.goo.gl/66Q3az3bbDtoJQBN6",
                 bg: "eat-1.jpg"
             },
             {
@@ -1034,7 +1052,7 @@ export const STATIONS: TrainStation[] = [
                 bg: "eat-3.jpg"
             }
         ],
-        bg: "bg-dublin-pearse.jpg",
+        bg: "bg-dublin pearse.jpg",
         audioName: {
             en: "Westland Row Legacy",
             es: "El legado de Westland Row",
@@ -1056,14 +1074,17 @@ export const STATIONS: TrainStation[] = [
             {
                 important: true,
                 name: {
-                    en: "Grand Canal Square & Bord Gáis Energy Theatre",
-                    es: "Plaza Grand Canal Square y Teatro Bord Gáis Energy"
+                    en: "Grand Canal Square",
+                    es: "Plaza Grand Canal Square"
                 },
                 description: {
                     en: "A modern waterfront square designed by landscape architect Martha Schwartz, known for its striking red paving and illuminated light poles. Beside it stands the Bord Gáis Energy Theatre, designed by architect Daniel Libeskind.",
                     es: "Plaza vanguardista frente al canal, diseñada por Martha Schwartz con un pavimento rojo y postes luminosos, junto al vanguardista teatro diseñado por Daniel Libeskind."
                 },
                 isFree: true,
+                distance: "750 m",
+                walkingTime: "11 min",
+                mapsLink: "https://maps.app.goo.gl/b62HuJ2SV4SRkgaT9",
                 photoSpots: [
                     {
                         name: {
@@ -1090,11 +1111,12 @@ export const STATIONS: TrainStation[] = [
                     es: "Antiguo molino harinero que sirvió como bastión clave durante el Levantamiento de Pascua de 1916 con Éamon de Valera, hoy integrado como complejo corporativo y residencial."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/EPu4CXchvxMfcuUX6",
                 bg: "place-2.jpg"
             }
         ],
         placesToEat: [],
-        bg: "bg-grand-canal-dock.jpg",
+        bg: "bg-grand canal dock.jpg",
         audioName: {
             en: "Docklands Reborn",
             es: "El renacimiento de Docklands",
@@ -1129,6 +1151,9 @@ export const STATIONS: TrainStation[] = [
                 },
                 isFree: false,
                 ticketLink: "https://www.avivastadium.ie/",
+                mapsLink: "https://maps.app.goo.gl/51a5dSxqa8HCXL3EA",
+                distance: "90 m",
+                walkingTime: "1 m",
                 photoSpots: [
                     {
                         name: {
@@ -1146,7 +1171,7 @@ export const STATIONS: TrainStation[] = [
             }
         ],
         placesToEat: [],
-        bg: "bg-lansdowne-road.jpg",
+        bg: "bg-lansdowne road.jpg",
         audioName: {
             en: "Rail to the Stadium",
             es: "Tren hasta el estadio",
@@ -1169,7 +1194,7 @@ export const STATIONS: TrainStation[] = [
                 important: true,
                 name: {
                     en: "Sandymount Strand",
-                    es: "Playa de Sandymount (Sandymount Strand)"
+                    es: "Playa de Sandymount"
                 },
                 description: {
                     en: "Sandymount Strand is one of Dublin's most popular coastal areas, known for its wide sandy landscape, seaside promenade and beautiful views across Dublin Bay. Part of the UNESCO Dublin Bay Biosphere, it is an important habitat for marine life and wildlife. The strand is also an important literary landmark, appearing in the 'Proteus' and 'Nausicaa' episodes of James Joyce's Ulysses.",
@@ -1180,6 +1205,9 @@ export const STATIONS: TrainStation[] = [
                     es: "Incluso varadas en la arena, las medusas pueden picar. Se recomienda mantener una distancia prudente al recorrer la orilla."
                 },
                 isFree: true,
+                walkingTime: "14 min",
+                distance: "1 km",
+                mapsLink: "https://maps.app.goo.gl/ZMmdkyZmGuoA4G9NA",
                 photoSpots: [
                     {
                         name: {
@@ -1202,7 +1230,7 @@ export const STATIONS: TrainStation[] = [
                 name: "Artybaker Sandymount",
                 description: {
                     en: "A small neighbourhood bakery on Sandymount Green, offering freshly baked pastries, bread and coffee. A perfect stop for a quick breakfast or something sweet.",
-                    es: "Panadería artesanal en Sandymount Green que ofrece cruasanes, bollería fina y café recién tostado."
+                    es: "Panadería artesanal en Sandymount Green que ofrece croissants, bollería fina y café recién tostado."
                 },
                 mapsLink: "https://maps.app.goo.gl/JdNvGte9tBBrpmZp8",
                 bg: "eat-1.jpg"
@@ -1248,7 +1276,7 @@ export const STATIONS: TrainStation[] = [
         },
         placesToVisit: [
             {
-                important: true,
+                important: false,
                 name: {
                     en: "Merrion Strand",
                     es: "Playa de Merrion"
@@ -1258,6 +1286,7 @@ export const STATIONS: TrainStation[] = [
                     es: "Ribera costera de llanuras intermareales ideal para pasear con tranquilidad y observar aves marinas durante la bajamar."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/PsYxdu9mKxWA7vkk9",
                 photoSpots: [
                     {
                         name: {
@@ -1273,22 +1302,9 @@ export const STATIONS: TrainStation[] = [
                 ],
                 bg: "place-1.jpg"
             },
-            {
-                important: false,
-                name: {
-                    en: "Booterstown Marsh",
-                    es: "Marisma de Booterstown"
-                },
-                description: {
-                    en: "A protected coastal wetland and the only remaining salt marsh on the south shore of Dublin Bay. It is an important feeding and resting area for migratory birds and supports a wide variety of wildlife.",
-                    es: "Espacio natural protegido y la única marisma salina que perdura en la orilla sur de la bahía de Dublín, refugio clave para aves migratorias.",
-                },
-                isFree: true,
-                bg: "place-2.jpg"
-            }
         ],
         placesToEat: [],
-        bg: "bg-sydney-parade.jpg",
+        bg: "bg-sydney parade.jpg",
         audioName: {
             en: "First Passenger Line",
             es: "Primera línea de pasajeros",
@@ -1318,14 +1334,17 @@ export const STATIONS: TrainStation[] = [
                     es: "Santuario ecológico protegido y última marisma de agua salada de la costa sur de Dublín, hábitat vital para aves acuáticas."
                 },
                 isFree: true,
+                walkingTime: "4 min",
+                distance: "300 m",
+                mapsLink: "https://maps.app.goo.gl/6v9kZSBQTHqUiuJr7",
                 bg: "place-1.jpg"
             }
         ],
         placesToEat: [],
         bg: "bg-booterstown.jpg",
         audioName: {
-            en: "booterstown",
-            es: "booterstown",
+            en: "Booterstown",
+            es: "Booterstown",
         },
         county: "Co. Dublin"
     },
@@ -1338,7 +1357,7 @@ export const STATIONS: TrainStation[] = [
         mapsLink: "https://maps.app.goo.gl/3mqXHK55yehZ1Euj9",
         info: {
             en: "Opened on 17 December 1834 as one of the original stations on the Dublin and Kingstown Railway, Ireland's first passenger railway. Blackrock Station later became part of the DART network in 1984, helping establish Blackrock as one of Dublin's most important coastal suburbs.",
-            es: "Inaugurada el 17 de diciembre de 1834 como una de las estaciones fundacionales de la Dublin and Kingstown Railway. Consolidó a Blackrock como uno de los núcleos suburbanos más prestigiosos al sur de la bahía."
+            es: "Inaugurada el 17 de diciembre de 1834 como una de las estaciones fundacionales de Dublin y Kingstown Railway. Consolidó a Blackrock como uno de los núcleos suburbanos más prestigiosos al sur de la bahía."
         },
         placesToVisit: [
             {
@@ -1353,6 +1372,9 @@ export const STATIONS: TrainStation[] = [
                 },
                 ticketLink: "https://www.theblackrockmarket.com/about",
                 isFree: true,
+                walkingTime: "4 min",
+                distance: "300 m",
+                mapsLink: "https://maps.app.goo.gl/kN3R8qciczQCeR4A6",
                 bg: "place-1.jpg"
             },
             {
@@ -1370,6 +1392,7 @@ export const STATIONS: TrainStation[] = [
                     es: "Antes de tender las vías en 1834, el mar llegaba hasta Rock Road; el relleno ferroviario permitió la creación del actual parque."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/ro3jJkYm8kHcNmUU6",
                 bg: "place-2.jpg"
             }
         ],
@@ -1408,6 +1431,9 @@ export const STATIONS: TrainStation[] = [
                     es: "Es ideal para nadar con marea alta; con marea baja el agua se retira dejando al descubierto pozas marinas entre las rocas."
                 },
                 isFree: true,
+                walkingTime: "7 min",
+                distance: "550 m",
+                mapsLink: "https://maps.app.goo.gl/J5dAhwbphfuTBUaaA",
                 photoSpots: [
                     {
                         name: {
@@ -1434,6 +1460,7 @@ export const STATIONS: TrainStation[] = [
                     es: "Paseo costero que enlaza Seapoint con Blackrock y Dún Laoghaire para caminatas y recorridos en bicicleta."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/VJZiytukigssHBxp8",
                 bg: "place-2.jpg"
             }
         ],
@@ -1472,6 +1499,9 @@ export const STATIONS: TrainStation[] = [
                     es: "La iglesia parroquial de Monkstown destaca por una singular combinación arquitectónica de elementos góticos y mudéjares."
                 },
                 isFree: true,
+                walkingTime: "5 min",
+                distance: "270 m",
+                mapsLink: "https://maps.app.goo.gl/ZfHFqAYWzY12HqQA7",
                 bg: "place-1.jpg"
             },
             {
@@ -1486,11 +1516,12 @@ export const STATIONS: TrainStation[] = [
                 },
                 ticketLink: "https://monkstown.dublin.anglican.org/",
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/wsvQAMocdS2VAxu17",
                 bg: "place-2.jpg"
             }
         ],
         placesToEat: [],
-        bg: "bg-salthill-and-monkstown.jpg",
+        bg: "bg-salthill & monkstown.jpg",
         audioName: {
             en: "Two Coastal Villages",
             es: "Dos pueblos costeros",
@@ -1524,6 +1555,9 @@ export const STATIONS: TrainStation[] = [
                     es: "La localidad se llamó Kingstown durante más de un siglo antes de recuperar su nombre gaélico Dún Laoghaire ('Fuerte de Laoghaire'), en honor a un antiguo monarca supremo."
                 },
                 isFree: true,
+                walkingTime: "3 min",
+                distance: "180 m",
+                mapsLink: "https://maps.app.goo.gl/H3h2gKqJjKmAUh1B7",
                 photoSpots: [
                     {
                         name: {
@@ -1556,6 +1590,7 @@ export const STATIONS: TrainStation[] = [
                 distance: "400 m",
                 walkingTime: "6 min",
                 isFree: false,
+                mapsLink: "https://maps.app.goo.gl/waF3Xwy1Hrh7bZyBA",
                 ticketLink: "https://www.mariner.ie/book-tickets/",
                 bg: "place-2.jpg"
             }
@@ -1592,7 +1627,8 @@ export const STATIONS: TrainStation[] = [
                 bg: "eat-3.jpg"
             }
         ],
-        bg: "bg-dun-laoghaire.jpg",
+        bg: "bg-dun laoghaire.jpg",
+        video: "video.mov",
         audioName: {
             en: "Harbour & 1834 Tracks",
             es: "Harbour y vías de 1834",
@@ -1613,6 +1649,22 @@ export const STATIONS: TrainStation[] = [
         placesToVisit: [
             {
                 important: true,
+                name: {
+                    en: "Forty Foot",
+                    es: "Punto de Baño Forty Foot"
+                },
+                description: {
+                    en: "One of Dublin's best-known sea-swimming spots, the Forty Foot has a long tradition of bathing dating back to the 19th century. Today, swimmers continue to enter the open waters of Dublin Bay throughout the year, making it an important part of Sandycove's local culture.",
+                    es: "Célebre ensenada rocosa con más de dos siglos de tradición donde nadadores locales se sumergen en las aguas del mar de Irlanda durante todo el año."
+                },
+                isFree: true,
+                mapsLink: "https://maps.app.goo.gl/A5AiDBoLcXqE4GEn8",
+                walkingTime: "15 min",
+                distance: "1.2 km",
+                bg: "place-1.jpg"
+            },
+            {
+                important: false,
                 name: {
                     en: "James Joyce Tower & Museum",
                     es: "Torre y Museo James Joyce"
@@ -1642,21 +1694,9 @@ export const STATIONS: TrainStation[] = [
                         photoSpot: "spot-1.jpg"
                     }
                 ],
-                bg: "place-1.jpg"
-            },
-            {
-                important: false,
-                name: {
-                    en: "Forty Foot",
-                    es: "Punto de Baño Forty Foot"
-                },
-                description: {
-                    en: "One of Dublin's best-known sea-swimming spots, the Forty Foot has a long tradition of bathing dating back to the 19th century. Today, swimmers continue to enter the open waters of Dublin Bay throughout the year, making it an important part of Sandycove's local culture.",
-                    es: "Célebre ensenada rocosa con más de dos siglos de tradición donde nadadores locales se sumergen en las aguas del mar de Irlanda durante todo el año."
-                },
-                isFree: true,
+                mapsLink: "https://maps.app.goo.gl/6dUJLx3Y4pAg9QG38",
                 bg: "place-2.jpg"
-            }
+            },
         ],
         placesToEat: [
             {
@@ -1690,7 +1730,7 @@ export const STATIONS: TrainStation[] = [
                 bg: "eat-3.jpg"
             }
         ],
-        bg: "bg-sandycove-and-glasthule.jpg",
+        bg: "bg-sandycove & glasthule.jpg",
         audioName: {
             en: "Ulysses & The Forty Foot",
             es: "Ulises y The Forty Foot",
@@ -1724,6 +1764,9 @@ export const STATIONS: TrainStation[] = [
                     es: "Millones de toneladas de granito rodaron por estas vías para levantar uno de los puertos artificiales más grandes del mundo."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/gjt88WMHduidnUgi7",
+                walkingTime: "3min",
+                distance: "200 m",
                 bg: "place-1.jpg"
             }
         ],
@@ -1764,6 +1807,7 @@ export const STATIONS: TrainStation[] = [
                 distance: "350 m",
                 walkingTime: "5 min",
                 isFree: false,
+                mapsLink: "https://maps.app.goo.gl/oG139Q2HcxJPNQAf7",
                 ticketLink: "https://dalkeycastle.com/",
                 bg: "place-1.jpg"
             },
@@ -1778,6 +1822,7 @@ export const STATIONS: TrainStation[] = [
                     es: "Isla deshabitada frente a la costa con restos paleocristianos de la iglesia de Santa Begnet, una torre Martello y una colonia permanente de focas y aves."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/n8Yozy8yY3sDYfdY6",
                 bg: "place-2.jpg"
             },
             {
@@ -1791,6 +1836,7 @@ export const STATIONS: TrainStation[] = [
                     es: "Escalinatas y pasarelas excavadas en la roca sobre Killiney Bay, famosas para el baño al aire libre y con vistas a la bahía estilo Costa Amalfitana."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/azLDBWa2Rme77KUDA",
                 photoSpots: [
                     {
                         name: {
@@ -1835,11 +1881,12 @@ export const STATIONS: TrainStation[] = [
                     en: "A traditional local café and bakery on Castle Street, offering breakfast, sandwiches, baked treats and coffee. A convenient stop for something quick while exploring Dalkey Village.",
                     es: "Café y panadería tradicional en Castle Street para tartas caseras y desayunos al paso."
                 },
-                mapsLink: "https://maps.app.goo.gl/oqLogoUvnANh2wJB9",
+                mapsLink: "https://maps.app.goo.gl/fXSpECsyQCY4wMd17",
                 bg: "eat-3.jpg"
             }
         ],
         bg: "bg-dalkey.jpg",
+        video: "video.mp4",
         audioName: {
             en: "Medieval Port & Castles",
             es: "Puerto y castillos medievales",
@@ -1869,6 +1916,7 @@ export const STATIONS: TrainStation[] = [
                     es: "Extensa playa de guijarros que se prolonga a lo largo de la bahía con vistas hacia el promontorio de Bray Head."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/z8DVzLkwQLidYmY66",
                 photoSpots: [
                     {
                         name: {
@@ -1896,6 +1944,7 @@ export const STATIONS: TrainStation[] = [
                 },
                 ticketLink: "https://killineyhistory.ie/killiney-hill-park/",
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/NZzwANdu3zzCYdxc7",
                 bg: "place-2.jpg"
             }
         ],
@@ -1930,6 +1979,7 @@ export const STATIONS: TrainStation[] = [
                     es: "Tranquila orilla de grava y arena sobre el mar de Irlanda, excelente alternativa para pasear sin aglomeraciones observando Bray Head."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/yRvnkwkLSa9ReehW9",
                 photoSpots: [
                     {
                         name: {
@@ -1956,6 +2006,7 @@ export const STATIONS: TrainStation[] = [
                     es: "Extenso parque público con senderos arbolados, campos deportivos y áreas infantiles a corta distancia del litoral."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/WuoKtEHpqxDv1uzq5",
                 bg: "place-2.jpg"
             }
         ],
@@ -1978,18 +2029,23 @@ export const STATIONS: TrainStation[] = [
             en: "Officially opened on 10 August 2025, Woodbrook is the newest station on the DART network. Located between Shankill and Bray, it was built to serve the growing communities of Woodbrook and Shanganagh and is Ireland's 147th railway station.",
             es: "Inaugurada el 10 de agosto de 2025, es la estación más reciente de la red DART. Situada entre Shankill y Bray para dar servicio a los nuevos desarrollos de Shanganagh, constituye la estación ferroviaria número 147 de Irlanda."
         },
-        placesToVisit: [],
-        placesToEat: [
+        placesToVisit: [
             {
                 important: false,
-                name: "Green Beards",
-                description: {
-                    en: "A specialty coffee shop in nearby Shankill, popular for artisan coffee, homemade pastries and a relaxed atmosphere. It is one of the closest cafés to Woodbrook Station.",
-                    es: "Cafetería de especialidad en las inmediaciones, conocida por sus zumos prensados, repostería artesana y café de origen."
+                name: {
+                    en: "Shanganagh Park",
+                    es: "Parque Shanganagh"
                 },
-                bg: "eat-1.jpg"
+                description: {
+                    en: "For some extra time outdoors, Shanganagh Park offers large green spaces, walking paths and recreational areas close to the coast. It is a popular local place for walking and relaxing.",
+                    es: "Extenso parque público con senderos arbolados, campos deportivos y áreas infantiles a corta distancia del litoral."
+                },
+                isFree: true,
+                mapsLink: "https://maps.app.goo.gl/WHTPTTE1DJLu4Fgy6",
+                bg: "place-1.jpg"
             }
         ],
+        placesToEat: [],
         bg: "bg-woodbrook.jpg",
         audioName: {
             en: "Station Number 147",
@@ -2024,6 +2080,9 @@ export const STATIONS: TrainStation[] = [
                     es: "El trazado ferroviario al sur de Bray discurre suspendido sobre los acantilados de Bray Head gracias a una serie de túneles excavados directamente en la roca por Isambard Kingdom Brunel."
                 },
                 isFree: true,
+                walkingTime: "5 min",
+                distance: "400 m",
+                mapsLink: "https://maps.app.goo.gl/Q6Y78sF6hCsMXFUm6",
                 photoSpots: [
                     {
                         name: {
@@ -2050,6 +2109,7 @@ export const STATIONS: TrainStation[] = [
                     es: "Promontorio costero de 241 metros accesible por senderos de senderismo, coronado por una cruz de piedra erigida en 1950 con vistas panorámicas a las montañas de Wicklow."
                 },
                 isFree: true,
+                mapsLink: "https://maps.app.goo.gl/NihWt5aaf6ivYx88A",
                 bg: "place-2.jpg"
             }
         ],
@@ -2096,11 +2156,12 @@ export const STATIONS: TrainStation[] = [
             }
         ],
         bg: "bg-bray.jpg",
+        video: "video.mp4",
         audioName: {
             en: "The Victorian Seaside",
             es: "La costa victoriana",
         },
-        county: "Co. Dublin"
+        county: "Co. Wicklow"
     },
     {
         stationName: "Greystones",
@@ -2130,6 +2191,9 @@ export const STATIONS: TrainStation[] = [
                 },
                 isFree: true,
                 ticketLink: "https://greystonesharbour.ie/",
+                distance: "850 m",
+                walkingTime: "11 min",
+                mapsLink: "https://maps.app.goo.gl/PnEKNXCrANLrijxY9",
                 photoSpots: [
                     {
                         name: {
@@ -2146,7 +2210,7 @@ export const STATIONS: TrainStation[] = [
                 bg: "place-1.jpg"
             },
             {
-                important: false,
+                important: true,
                 name: {
                     en: "Greystones Beach",
                     es: "Playa de Greystones"
@@ -2156,6 +2220,9 @@ export const STATIONS: TrainStation[] = [
                     es: "Playa de arena y guijarros orientada al este, muy frecuentada para el baño matutino y paseos frente a la costa de Wicklow."
                 },
                 isFree: true,
+                walkingTime: "5 min",
+                distance: "350 m",
+                mapsLink: "https://maps.app.goo.gl/TUzPyujsRYa9okUU6",
                 bg: "place-2.jpg"
             },
             {
@@ -2182,6 +2249,7 @@ export const STATIONS: TrainStation[] = [
                         photoSpot: "spot-2.jpg"
                     }
                 ],
+                mapsLink: "https://maps.app.goo.gl/nUjrXVtH1vBQ3csR7",
                 bg: "place-3.jpg"
             }
         ],
@@ -2203,7 +2271,7 @@ export const STATIONS: TrainStation[] = [
                     en: "A long-established local restaurant in the heart of Greystones, serving Irish and European-style dishes in a cosy setting. A good choice for a relaxed lunch or dinner.",
                     es: "Restaurante tradicional con cuidada bodega y platos clásicos irlandeses y europeos en un ambiente acogedor."
                 },
-                mapsLink: "https://maps.app.goo.gl/qXDXTmd3ginotpxc9",
+                mapsLink: "https://maps.app.goo.gl/XsFnGpjng3M9nLrx5",
                 bg: "eat-2.jpg"
             },
             {

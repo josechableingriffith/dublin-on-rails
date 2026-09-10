@@ -16,7 +16,6 @@ function Footer() {
     const openModal = () => setIsOpen(true);
     const closeModal = () => setIsOpen(false);
 
-    // Cerrar al hacer clic en el fondo oscuro exterior
     const handleBackdropClick = (e) => {
         if (e.target.id === "myModal") {
             closeModal();
@@ -25,7 +24,6 @@ function Footer() {
 
     return (
         <>
-            {/* --------- FOOTER --------- */}
             <footer id="footer">
                 <button id="myBtn" onClick={openModal}>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">

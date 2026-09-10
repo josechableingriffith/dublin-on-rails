@@ -69,15 +69,18 @@ function SliderWelcomePage() {
         <div id="slider-wrapper">
             <div id="carousel" ref={carouselRef}>
                 { places.map((place, index) => {
-                    const stationFolder = (place.station || place. stationFolder).toLowerCase();
+                    const stationFolder = (place.station || place.stationFolder).toLowerCase();
                     const bgUrl = place.bg ? `/stations-content/${stationFolder}/${place.bg}` : "#";
+                    const stationUrl = place.bg ? `/stations/${stationFolder}` : "#";
 
                     return (
-                        <div
+                        <a
                             key={place.id || index}
+                            href={stationUrl}
                             data-blossom-slide
                             className="slide"
                             style={{ '--bg-place': `url('${bgUrl}')` }}
+                            aria-label={`Go to ${place.station} station`}
                         >
                             <div id="info">
                                 <p id="placeName">{getLangText(place.name, lang)}</p>
@@ -85,7 +88,7 @@ function SliderWelcomePage() {
                                     <p>{place.station}</p>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     );
                 })}
             </div>

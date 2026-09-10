@@ -223,7 +223,6 @@ footer {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                cursor: pointer;
                 gap: 0.5rem;
 
                 #circle {
@@ -236,7 +235,11 @@ footer {
 
                 #station-name {
                     font-size: small;
-                    overflow-wrap: break-word;
+                    width: 100%;
+                    text-overflow: ellipsis;
+                    text-wrap: nowrap;
+                    overflow: hidden;
+                    text-align: center;
                 }
             }
         }
@@ -266,7 +269,9 @@ footer {
         justify-content: space-between;
         position: sticky;
         top: -20.5svh;
-        background-color: rgb(var(--background-color));
+        background-image: url(/assets/modal-photo.jpg);
+        background-attachment: fixed;
+        background-size: cover;
         z-index: 10;
         
         #back-button {  
@@ -280,6 +285,7 @@ footer {
             
             svg {
                 width: 4svh;
+                color: white;
             }
         }
 
@@ -292,9 +298,11 @@ footer {
                 justify-content: start;
             
             h1 {
+                color: white;
                 text-align: center;
                 margin: 0;
                 font-size: x-large;
+                text-shadow: 0px 0px 10px rgba(0, 0, 0, 1);
             }
         }
 
@@ -402,16 +410,12 @@ footer {
                         &::before {
                             content: '';
                             position: absolute;
-                            width: 0.3rem; /* Grosor de la línea */
-                            background-color: #85B21F; /* Color de la línea */
-                            
-                            /* La línea se extiende hacia arriba y abajo para conectar con las otras estaciones */
+                            width: 0.3rem; 
+                            background-color: #85B21F; 
                             top: -500%; 
                             bottom: -100%;
                             left: 50%;
-                            transform: translateX(-50%);
-                            
-                            /* Coloca la línea detrás del punto */
+                            transform: translateX(-50%);                            
                             z-index: 0; 
                         }
 
@@ -420,9 +424,9 @@ footer {
                             height: 4svw;
                             border: solid 0.2rem #224A19;
                             border-radius: 100%;
-                            background-color: white; /* Importante: fondo blanco para tapar la línea por detrás */
+                            background-color: white; 
                             position: relative;
-                            z-index: 2; /* El punto queda por encima de la línea */
+                            z-index: 2; 
                         }
                     }
 
@@ -468,17 +472,12 @@ footer {
                 li.station:nth-child(6) .circle {
                 &::after {
                     content: '';
-                    position: absolute;
-                    
-                    /* Ancho necesario para cruzar desde la columna de la derecha hasta la izquierda */
+                    position: absolute; 
                     width: calc(600%); 
-                    height: 1.8rem; /* Altura de la curva hacia abajo */
-                    
-                    /* Dibujar la esquina inferior izquierda con borde */
+                    height: 1.8rem; 
                     border-right: 0.3rem solid #85B21F;
                     border-bottom: 0.3rem solid #85B21F;
-                    border-bottom-right-radius: 1rem; /* Curva elegante en el codo */
-                    
+                    border-bottom-right-radius: 1rem; 
                     right: 43%;
                     top: 50%;
                     z-index: 1;
@@ -573,6 +572,7 @@ footer {
                     align-items: flex-end;
                     border-radius: 1rem;
                     overflow: hidden;
+                    text-decoration: none;
 
                     #info {
                         height: 16svh;
@@ -850,6 +850,14 @@ footer {
             display: flex;
             flex-direction: column;
             gap: 3.5svh;
+
+            #station-audio {
+                display: none;
+            }
+
+            .btn {
+                display: none;
+            }
 
             #info-station {
                 text-align: justify;
@@ -1336,6 +1344,7 @@ footer {
         position: sticky;
         top: -18svh;
         height: 33svh;
+        max-width: 100svw;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -1344,10 +1353,10 @@ footer {
         color: white;
         text-shadow: 0 0 7px rgba(0, 0, 0, 0.5);
         background-image: var(--bg-station, none);
-        background-size: auto 50vh;
-        background-position: 0 0;
+        background-size: auto 100svh;
+        background-position: center;
         background-repeat: no-repeat;
-        background-attachment: fixed;
+        background-attachment: none;
         background-color: rgba(0,0,0,0.2);
         background-blend-mode: darken;
         box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.3);
@@ -1374,10 +1383,65 @@ footer {
             }
         }
 
-        #station-name {
-            font-family: "the-seasons";
-            font-size: large;
-        }
+        #details-station {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+
+            .play-button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-block-end: 1em;
+                background: none;
+                border: none;
+
+                button {
+                    background-color: none;
+                }
+                
+                svg {
+                    height: 6svh;
+                    width: 6svh;
+                    color: rgba(255, 255, 255, 0.85);
+                }
+            }
+
+            #station-name {
+                font-family: "the-seasons";
+                font-size: large;
+            }
+
+            .backdrop {
+                position: fixed;
+                inset: 0;
+                background-color: rgba(0, 0, 0, 0.85);
+                backdrop-filter: blur(8px);
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1rem;
+            }
+
+            .video-frame {
+                position: relative;
+                width: 100%;
+                max-width: 720px;
+                border-radius: 12px;
+                overflow: hidden;
+                background-color: #000;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+
+            .video {
+                width: 100%;
+                height: auto;
+                display: block;
+                max-height: 80vh;
+                object-fit: contain;
+            }
+        }        
     }
 
     #bottom-part {
@@ -1418,7 +1482,8 @@ footer {
                 font-size: large;
                 display: flex;
                 align-items: center;
-                justify-content: space-evenly;
+                justify-content: center;
+                gap: 3.5svh;
                 border: none;
 
                 svg {
@@ -1432,7 +1497,73 @@ footer {
             display: flex;
             flex-direction: column;
             gap: 3.5svh;
+            
+            #station-audio {
+            
+                #player {
+                    margin-top: 3.5svh;
+                    width: 100%;
+                    max-height: 10svh;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
 
+                    #playingIcon {
+                        width: 6svh;
+                        height: 6svh;
+                        background-color: rgb(var(--mainColor));
+                        padding: 0.5rem;
+                        border-radius: 100%;
+
+                        svg {
+                            color: white;
+                            margin: 0;
+                        }
+                    }
+
+                    #playingAudio {
+                        height: 7.5svh;
+                        width: 75%;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        
+                        h3 {
+                            margin: 0;
+                        }
+
+                        #audio {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+
+                            input {
+                                height: 1svh;
+                                width: 75%;
+                                border-radius: 1rem;  
+                                background: rgb(133, 178, 31, 0.5);
+                                outline: none;
+                            }
+
+                            input::-moz-range-thumb {
+                                background: rgb(var(--mainColor));
+                                border: none;
+                            }
+
+                            button {
+                                background: none;
+                                border: none;
+
+                                svg {
+                                    width: 3svh;
+                                    height: 3svh;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
             #info-station {
                 text-align: left;
                 font-size: large;
@@ -1651,18 +1782,6 @@ footer {
                     }
                 }
 
-                .play-button {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    
-                    svg {
-                        height: 15svh;
-                        width: 15svh;
-                        color: rgba(255, 255, 255, 0.75);
-                    }
-                }
-
                 .name {
                     color: white;
 
@@ -1800,10 +1919,34 @@ footer {
             .info {
                 padding-top: 3.5svh;
             }
+
+            .btn {
+                margin-top: 3.5svh;
+
+                a {
+                    text-decoration: none;
+                }
+                button {
+                    width: 100%;
+                    height: 7svh;
+                    border-radius: 3rem;
+                    background-color: rgb(var(--mainColor));
+                    color: white;
+                    font-size: large;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 3.5svh;
+                    border: none;
+
+                    svg {
+                        height: 60%;
+                    }
+                }
+            }
         }
     }
     dialog::backdrop {
         background-color: rgba(0, 0, 0, 0.5);
     }
 }
-

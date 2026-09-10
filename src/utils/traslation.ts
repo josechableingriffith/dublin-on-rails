@@ -29,7 +29,8 @@ export const UI_TRANSLATIONS = {
       doYouKnow: "Did you know?",
       distance: "Distance",
       walking: "Walking",
-      tickets: "Get tickets"
+      tickets: "Get tickets",
+      playAudio: "Play audio guide",
     },
     es: {
       welcome: "¡Bienvenido!",
@@ -50,6 +51,7 @@ export const UI_TRANSLATIONS = {
       doYouKnow: "¿Sabías que...?",
       distance: "Distancia",
       walking: "Caminando",
-      tickets: "Comprar entradas"
+      tickets: "Comprar entradas",
+      playAudio: "Reproducir audioguía",
     }
 };

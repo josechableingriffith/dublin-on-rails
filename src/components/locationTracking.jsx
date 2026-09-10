@@ -41,8 +41,6 @@ function TrackingLocationUser() {
                 const closestStation = getClosestStation(userLat, userLng)
                 const actualStation = getActualStation(userLat, userLng);
 
-                // ----------- Closest station -----------
-
                 if (closestStation) {
 
                     const meters = closestStation[1];
@@ -63,8 +61,6 @@ function TrackingLocationUser() {
                     $varClosestStation.set(null);
                 }
 
-                // ----------- Actual Station -----------
-
                 if (actualStation) {
 
                     $varActualStation.set(actualStation);
@@ -77,7 +73,6 @@ function TrackingLocationUser() {
 
                 } 
                 
-                // ----------- In Transit -----------
                 else {
 
                     const lastKnownStation = actualStationRef.current || sessionStorage.getItem('previousStation');

@@ -3,10 +3,10 @@ import { useStore } from "@nanostores/react";
 import { $currentLang } from "../utils/store"
 import { getLangText } from "../utils/traslation";
 import { UI_TRANSLATIONS } from "../utils/traslation";
+import BtnPlayer from "../components/btnPlayer";
 
 
-function StationMenu({ info, placesToVisit, placesToEat, station }) {
-
+function StationMenu({ info, placesToVisit, placesToEat, station, audioName}) {
     const lang = useStore($currentLang)
     const traslation = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
 
@@ -53,13 +53,7 @@ function StationMenu({ info, placesToVisit, placesToEat, station }) {
 
     return (
         <div id="station-menu">
-            <div className="btn">
-                <button type="button">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5.912c0-.155.037-.307.107-.443c.23-.44.75-.599 1.163-.354l10.29 6.088c.14.083.255.206.332.355c.23.44.08.995-.332 1.239L7.27 18.885a.8.8 0 0 1-.415.115C6.383 19 6 18.592 6 18.089z"/></svg>
-                    Play audioguide
-                    <span className="time">01:20</span>
-                </button>
-            </div>
+            <BtnPlayer audioName={getLangText(audioName, lang)} audioSrc={`/stations-content/${station?.toLowerCase()}/${station?.toLowerCase()}-audio-${lang}.mp3`}/>
             <p id="info-station">{getLangText(info, lang)}</p>
 
             {placesToVisit && placesToVisit.length > 0 && (
@@ -157,9 +151,7 @@ function StationMenu({ info, placesToVisit, placesToEat, station }) {
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M224 480h640a32 32 0 1 1 0 64H224a32 32 0 0 1 0-64"/><path fill="currentColor" d="m237.2 512l265.5 265.3a32 32 0 0 1-45.4 45.4l-288-288a32 32 0 0 1 0-45.4l288-288a32 32 0 1 1 45.4 45.4z"/></svg>
                                 </button>
                             </div>
-                            <div className="play-button">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5.912c0-.155.037-.307.107-.443c.23-.44.75-.599 1.163-.354l10.29 6.088c.14.083.255.206.332.355c.23.44.08.995-.332 1.239L7.27 18.885a.8.8 0 0 1-.415.115C6.383 19 6 18.592 6 18.089z"/></svg>
-                            </div>
+                            
                             <div className="name">
                                 <h1 className="place-name">{getLangText(selectedPlace.name, lang)}</h1>
                             </div>
@@ -250,6 +242,11 @@ function StationMenu({ info, placesToVisit, placesToEat, station }) {
                         <div className="info">
                             <h3 className="place-name">{getLangText(selectedPlace.name, lang)}</h3>
                             <p className="place-description">{getLangText(selectedPlace.description, lang)}</p>
+                        </div>
+                        <div className="btn">
+                            <a href={selectedPlace.mapsLink}>
+                                <button>Google Maps</button>
+                            </a>
                         </div>
                     </div>
                 </dialog>                

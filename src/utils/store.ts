@@ -1,4 +1,6 @@
 import { atom } from 'nanostores';
+import { persistentAtom } from '@nanostores/persistent';
+
 
 export const $varUserCoords = atom(null); 
 export const $varClosestStation = atom(null); 
@@ -11,4 +13,4 @@ export const $varNextStation = atom(null);
 
 export const $varAccessAllowed = atom(false);
 
-export const $currentLang = atom("es");
+export const $currentLang = persistentAtom('app_lang', 'en');
