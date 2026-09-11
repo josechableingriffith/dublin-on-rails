@@ -2178,7 +2178,7 @@ export const STATIONS: TrainStation[] = [
             {
                 important: true,
                 name: {
-                    en: "Greystones Harbour & Marina",
+                    en: "Greystones Harbour",
                     es: "Puerto y Marina de Greystones"
                 },
                 description: {

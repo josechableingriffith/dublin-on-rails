@@ -138,7 +138,7 @@ function MainContent() {
     }, []);
 
     if (!isMounted) {
-        return <div className="loading">Loading GPS...</div>;
+        return <div className="loading">Loading</div>;
     }
     
     if (!actualStationName && !previousStation) {

@@ -22,9 +22,9 @@ function WelcomePage() {
                     setLoadingGps(false);
 
                     if (error.code === error.PERMISSION_DENIED) {
-                        setErrorMessage("Location access was denied. Please enable GPS in your browser settings.");
+                        setErrorMessage("No location allowed");
                     } else {
-                        setErrorMessage("Unable to retrieve location. Please check your signal and try again.");
+                        setErrorMessage("Error");
                     }
                 },
                 {
@@ -34,7 +34,7 @@ function WelcomePage() {
                 }
             );
         } else {
-            setErrorMessage("Your browser does not support geolocation.");
+            setErrorMessage("Browser errror");
             setLoadingGps(false);
         }
     };
@@ -69,7 +69,7 @@ function WelcomePage() {
                 </div>
                 <div id="button">
                     <button onClick={requestGPS} disabled={loadingGps}>
-                        {loadingGps ? "Connecting..." : "Start journey"}
+                        {loadingGps ? "Loading" : "Start journey"}
                     </button>
                     {errorMessage && (
                         window.alert(errorMessage)

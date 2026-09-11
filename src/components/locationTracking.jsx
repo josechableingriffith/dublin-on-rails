@@ -26,7 +26,6 @@ function TrackingLocationUser() {
 
         if (!("geolocation" in navigator)) {
             $varActualStation.set(null);
-            console.log("Estas en: " + $varActualStation.get())
             return;
         }
 
@@ -64,10 +63,7 @@ function TrackingLocationUser() {
                 if (actualStation) {
 
                     $varActualStation.set(actualStation);
-                    actualStationRef.current = actualStation; 
-                    
-                    console.log("Estás en la estación: " + actualStation);
-
+                    actualStationRef.current = actualStation;
                     $varPreviousStation.set(actualStation);
                     sessionStorage.setItem('previousStation', actualStation);
 
@@ -91,8 +87,6 @@ function TrackingLocationUser() {
                         if (currStationObj) {
 
                             const isMovingNorth = userLat > currStationObj.latitude;
-
-                            // ----------- Junction -----------
 
                             if (lastKnownStation.includes("Howth Junction & Donaghmede")) {
 
@@ -157,7 +151,7 @@ function TrackingLocationUser() {
                 }
             },
             (error) => {
-                console.error("Error GPS Tracker:", error);
+                console.error("in LocationTracking:", error);
             },
             {
                 enableHighAccuracy: true,
